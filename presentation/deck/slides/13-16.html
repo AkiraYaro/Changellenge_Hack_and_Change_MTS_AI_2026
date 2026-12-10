@@ -1,0 +1,122 @@
+<style>
+  .a{position:absolute}
+  .eyebrow{font:600 16px/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--g2)}
+</style>
+<!-- ========== 15. Качество ========== -->
+<section class="slide" data-n="15" data-label="Качество">
+  <h1 class="title">0,635 на платформе:<br>каждая отправка — одна гипотеза</h1>
+
+  <div class="p card" style="--x:120;--y:320;--w:1100;--h:640;padding:0;border-radius:32px">
+    <div class="a" style="left:40px;top:30px;font:600 24px/1.2 var(--body);color:var(--ink)">Оценка платформы по отправкам</div>
+    <div class="a" style="left:40px;top:66px;font:400 16px/1.3 var(--body);color:var(--g2)">шкала от 0,40 · красным — лучший результат · пунктир — первая отправка 0,527</div>
+    <!-- @chart13 -->
+    <div class="a" style="left:40px;top:578px;width:1020px;font:400 16px/1.35 var(--body);color:var(--g2)">Провалы 12.11 — неудачные гипотезы, откатили. Повтор одной сборки: 0,598 / 0,589 — шум ≈ 0,01; подсказка параметра дала +0,041. 16.11 — рассуждение модели: до 0,626, основу не обошло; итог — default 0,635</div>
+  </div>
+
+  <div class="p card red" style="--x:1260;--y:320;--w:540;--h:180;padding:24px 32px;border-radius:28px">
+    <div style="font:500 72px/1 var(--head);letter-spacing:-.04em;color:#fff">0,635</div>
+    <div class="t" style="margin-top:20px;font-size:18px">лучший результат на платформе; старт был 0,527</div>
+  </div>
+  <div class="p" style="--x:1260;--y:520;--w:540;display:flex;flex-direction:column;gap:12px">
+    <div class="card kp"><span class="kv">≈ 0,01</span><span class="t">шум: повтор одной и той же сборки</span></div>
+    <div class="card kp"><span class="kv" style="font-size:22px">0,7·M + 0,3·W</span><span class="t">локальный судья: совпадение с эталоном и победа над baseline</span></div>
+    <div class="card kp"><span class="kv">28</span><span class="t">метрик RAG в 7 группах: поиск, контекст, ответ, устойчивость</span></div>
+    <div class="card kp"><span class="kv">7 раз</span><span class="t">локальный стенд ошибся в знаке — решения принимаем по платформе</span></div>
+  </div>
+  <style>
+    .kp{height:100px;padding:0 28px;border-radius:22px;display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center}
+    .kp .kv{font:500 28px/1.1 var(--head);letter-spacing:-.03em;color:var(--black);white-space:nowrap}
+    .kp .t{font-size:16px;line-height:1.3}
+  </style>
+</section>
+
+<!-- ========== 16. Скорость и стабильность ========== -->
+<section class="slide" data-n="16" data-label="Скорость и стабильность">
+  <h1 class="title">Быстро в чате, без пропусков<br>в пакетном прогоне</h1>
+
+  <div class="p card" style="--x:120;--y:320;--w:1680;--h:300;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:34px">Онлайн-чат</div>
+    <div class="a hd" style="left:40px;top:60px;font-size:26px">Клиент видит ответ сразу, остальное догружается</div>
+    <div class="a" style="left:40px;top:170px;width:1600px;height:8px;border-radius:4px;background:var(--line)"></div>
+    <div class="a" style="left:40px;top:170px;width:186px;height:8px;border-radius:4px;background:var(--red)"></div>
+    <div class="a" style="left:232px;top:170px;width:642px;height:8px;border-radius:4px;background:var(--ink)"></div>
+    <div class="a" style="left:880px;top:170px;width:754px;height:8px;border-radius:4px;background:var(--g4)"></div>
+    <i class="a" style="left:32px;top:166px;width:16px;height:16px;border-radius:50%;background:var(--red)"></i>
+    <i class="a" style="left:224px;top:166px;width:16px;height:16px;border-radius:50%;background:var(--ink)"></i>
+    <i class="a" style="left:872px;top:166px;width:16px;height:16px;border-radius:50%;background:var(--ink)"></i>
+    <div class="a" style="left:40px;top:198px;width:170px"><div class="h" style="color:var(--red);font-size:22px">до 2 с</div><div class="t" style="font-size:16px;margin-top:8px">первый токен (цель)</div></div>
+    <div class="a" style="left:232px;top:198px;width:600px"><div class="h" style="font-size:22px">поток SSE</div><div class="t" style="font-size:16px;margin-top:8px">ответ печатается по словам</div></div>
+    <div class="a" style="left:880px;top:198px;width:700px"><div class="h" style="font-size:22px;color:var(--g2)">после done, до 15 с</div><div class="t" style="font-size:16px;margin-top:8px">блоки, действия, карточка клиента</div></div>
+  </div>
+
+  <div class="p card black" style="--x:120;--y:650;--w:1680;--h:310;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:34px;color:var(--g3)">Пакетный сабмит</div>
+    <div class="a hd" style="left:40px;top:60px;font-size:26px">Лимит 20 минут — свой срок раньше</div>
+    <div class="a" style="left:40px;top:150px;width:1000px;height:36px;border-radius:10px;background:var(--d2)"></div>
+    <div class="a" style="left:40px;top:150px;width:825px;height:36px;border-radius:10px;background:var(--red)"></div>
+    <div class="a" style="left:863px;top:136px;width:4px;height:64px;border-radius:2px;background:#fff"></div>
+    <div class="a" style="left:40px;top:204px;font:400 15px/1.2 var(--body);color:var(--g3)">0</div>
+    <div class="a" style="left:700px;top:204px;width:330px;font:600 15px/1.2 var(--body);color:#fff">16–17 мин — свой срок</div>
+    <div class="a" style="left:966px;top:204px;font:400 15px/1.2 var(--body);color:var(--g3);text-align:right;width:74px">20 мин</div>
+    <div class="a t" style="left:40px;top:244px;width:960px;font-size:17px">Не успели — отдаём лучшее, что есть, но строку для каждого ID</div>
+    <div class="a" style="left:1100px;top:110px;width:170px"><div class="hd" style="font-size:44px;color:#fff;letter-spacing:-.04em">4</div><div class="t" style="font-size:15px;margin-top:14px">повтора запроса при сбое прокси</div></div>
+    <div class="a" style="left:1290px;top:110px;width:170px"><div class="hd" style="font-size:44px;color:#fff;letter-spacing:-.04em">2-й</div><div class="t" style="font-size:15px;margin-top:14px">проход по слабым ответам, если есть время</div></div>
+    <div class="a" style="left:1480px;top:110px;width:170px"><div class="hd" style="font-size:44px;color:var(--red);letter-spacing:-.04em">100%</div><div class="t" style="font-size:15px;margin-top:14px">ID получают ответ</div></div>
+  </div>
+</section>
+
+<!-- ========== 17. Заявка менеджеру ========== -->
+<section class="slide" data-n="17" data-label="Заявка менеджеру">
+  <h1 class="title">Менеджер получает не телефон,<br>а готовый разбор клиента</h1>
+
+  <div class="p card white" style="--x:120;--y:320;--w:700;--h:640;padding:0;border-radius:32px">
+    <div class="accent" style="--accent-w:12px"></div>
+    <div class="a hd" style="left:36px;top:36px;font-size:26px">Заявка #0142</div>
+    <span class="a pill tint" style="right:36px;top:34px;font-size:15px;padding:8px 16px">квалифицирован</span>
+    <div class="a" style="left:36px;top:84px;font:400 16px/1.2 var(--body);color:var(--g3)">Иван Петров · ООО «Пример» · +7 900 000-00-00</div>
+    <div class="a" style="left:36px;top:124px;width:628px">
+      <div class="srow"><span>Клиент и объект</span><b>Завод, Татарстан, ≈ 700 кВт</b></div>
+      <div class="srow"><span>Задача</span><b>Покупка электроэнергии на оптовом рынке</b></div>
+      <div class="srow"><span>Параметры</span><b>Мощность известна; категория — нет</b></div>
+      <div class="srow"><span>Товары и почему</span><b>Работа через сбытовую компанию — порог мощности</b></div>
+      <div class="srow"><span>Что объяснили</span><b>Два способа выхода на ОРЭМ, требования</b></div>
+      <div class="srow"><span>Открытые вопросы</span><b>Ценовая категория, профиль потребления</b></div>
+      <div class="srow last"><span>Следующий шаг</span><b>Рассчитать экономию, созвониться</b></div>
+    </div>
+  </div>
+  <style>
+    .srow{height:68px;border-top:1px solid var(--line);padding-top:11px}
+    .srow span{display:block;font:600 14px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--g3)}
+    .srow b{display:block;margin-top:7px;font:400 18px/1.25 var(--body);color:var(--ink)}
+    .srow.last span{color:var(--red)} .srow.last b{font-weight:600}
+  </style>
+
+  <shot slot="15-manager-cabinet" x="860" y="320" w="940" h="520" caption="Кабинет менеджера: заявки с квалификацией клиента и полями, собранными из диалога (данные клиента вымышлены)" />
+  <div class="p flex wrap" style="--x:860;--y:868;--w:940;gap:12px">
+    <span class="pill">Карточка клиента</span><span class="pill">Сводка</span><span class="pill">История диалога</span><span class="pill">Журнал пробелов</span><span class="pill">Отчёты метрик</span>
+  </div>
+  <div class="p t" style="--x:860;--y:936;font-size:15px;color:var(--g3)">Пример сводки условный: данные клиента вымышлены</div>
+</section>
+
+<!-- ========== 18. Режим отладки ========== -->
+<section class="slide dark" data-n="18" data-label="Прозрачность">
+  <h1 class="title">Режим отладки: видно,<br>почему ответ именно такой</h1>
+
+  <shot slot="16-debug-mode" x="120" y="320" w="1000" h="600" dark="1" offset="28,28" caption="Режим отладки в чате (тёмная тема): под ответом метрики RAG — поиск, контекст, чанкинг" />
+
+  <div class="p" style="--x:1220;--y:326;--w:580;display:flex;flex-direction:column">
+    <div class="dbg"><span class="n">01</span><div><div class="h">Этапы и время</div><div class="t">разбор, поиск, реранкинг, генерация — в мс</div></div></div>
+    <div class="dbg"><span class="n">02</span><div><div class="h">Найденные фрагменты</div><div class="t">источник, оценка, что ушло в контекст</div></div></div>
+    <div class="dbg"><span class="n">03</span><div><div class="h">Карточка клиента</div><div class="t">что извлекли правила и модель</div></div></div>
+    <div class="dbg"><span class="n">04</span><div><div class="h">Метрики RAG</div><div class="t">точность поиска и опора ответа на контекст</div></div></div>
+    <div class="dbg"><span class="n">05</span><div><div class="h">Оценка судьи</div><div class="t">сравнение с эталоном на демо-вопросах</div></div></div>
+    <div class="dbg"><span class="n">06</span><div><div class="h">Лайки и дизлайки</div><div class="t">обратная связь по каждому ответу</div></div></div>
+  </div>
+  <style>
+    .dbg{display:flex;gap:26px;align-items:flex-start;height:100px;border-bottom:1px solid var(--d2);padding-top:4px}
+    .dbg:last-child{border-bottom:0}
+    .dbg .n{font:500 20px/1.3 var(--head);color:var(--red);width:44px;flex:none}
+    .dbg .h{font-size:24px}
+    .dbg .t{font-size:17px;margin-top:8px}
+  </style>
+</section>

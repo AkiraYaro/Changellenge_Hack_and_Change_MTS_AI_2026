@@ -1,0 +1,7 @@
+# Зависимости диалогового сервиса: версии из разрешённого списка платформы.
+-r ../requirements.txt
+fastapi==0.143.2
+uvicorn==0.54.0
+pydantic==2.14.2
+SQLAlchemy==2.0.44
+python-multipart==0.0.20

@@ -1,0 +1,442 @@
+/* ---------- Открытие ---------- */
+.reel-open {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #fff;
+}
+.reel-open__world {
+  position: absolute;
+  inset: 0;
+}
+.reel-open__fx {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.reel-open__group {
+  position: absolute;
+  inset: 0;
+}
+.reel-open__mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.reel-open__mark svg {
+  display: block;
+  overflow: visible;
+}
+.reel-open__word {
+  position: absolute;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.reel-open__word > span {
+  position: absolute;
+  top: 0;
+}
+.reel-open__sub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 62px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #c9ced4;
+}
+
+/* ---------- Работает везде: устройства ---------- */
+.reel-dev {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.reel-dev__bg {
+  position: absolute;
+  inset: 0;
+  filter: blur(16px);
+  transform: scale(1.1);
+}
+.reel-dev__bg > .reel-bg,
+.reel-dev__bg-dark {
+  position: absolute;
+  inset: 0;
+}
+.reel-dev__veil {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+}
+/* Подписи стоят в мире сцены: плоскость z = +50 перед устройством, камера двигает и наклоняет их вместе с ним */
+.reel-dev__world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.reel-dev__title {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.reel-dev__morph {
+  overflow: hidden;
+}
+.reel-dev__morph .asst__panel.reel-panel {
+  border: 0;
+  border-radius: 0;
+}
+.reel-dev__heading {
+  overflow: hidden;
+  padding-inline: 0.1em;
+  margin-inline: -0.1em;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+  font-size: 76px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.reel-dev__heading > span {
+  display: block;
+  white-space: nowrap;
+}
+.reel-dev__label {
+  position: absolute;
+  left: 0;
+  top: 92px;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--c-red);
+}
+.reel-dev__label > span {
+  display: block;
+  white-space: nowrap;
+}
+.reel-dev__shadow {
+  position: absolute;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  filter: blur(14px);
+}
+.reel-dev__rig {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.reel-dev__scale,
+.reel-dev__tilt,
+.reel-dev__pivot,
+.reel-dev__turn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.reel-dev__pivot {
+  transform-origin: 0 0;
+}
+.reel-dev__slab {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.reel-dev__slice {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.reel-dev__front,
+.reel-dev__back {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.reel-dev__front {
+  background: linear-gradient(160deg, #202427, #0d0f10);
+  box-shadow: inset 0 0 0 2px #4b5258;
+}
+.reel-dev__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+.reel-dev__fit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.reel-dev__turned {
+  position: absolute;
+  top: 0;
+  background: var(--c-paper);
+  transform-origin: 0 0;
+  transform: rotate(90deg);
+}
+.reel-dev__sweep {
+  position: absolute;
+  inset: 0;
+}
+.reel-dev__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  margin-left: -2px;
+  background: var(--c-red);
+  box-shadow: 0 0 24px 6px var(--c-red-glow);
+}
+.reel-dev__island {
+  position: absolute;
+  left: 50%;
+  width: 104px;
+  height: 30px;
+  margin-left: -52px;
+  border-radius: 999px;
+  background: #050606;
+}
+.reel-dev__cam {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #3a4045;
+}
+.reel-dev__back {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #4b5258, #2a2f33 55%, #1b1e21);
+  box-shadow: inset 0 0 0 2px #596067;
+}
+.reel-dev__logo {
+  display: grid;
+  place-items: center;
+  background: var(--c-red);
+  color: #fff;
+  box-shadow: 0 10px 30px -10px var(--c-red-glow);
+}
+.reel-dev__logo svg {
+  width: 58%;
+  height: 58%;
+}
+.reel-dev__lens {
+  position: absolute;
+  left: 34px;
+  top: 34px;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 34px;
+  background: rgba(0, 0, 0, 0.38);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+.reel-dev__lens i {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #4d5a6a, #0a0c0e 70%);
+  box-shadow: 0 0 0 4px #1b1e21, 0 0 0 6px #4b5258;
+}
+.reel-dev__base {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(90deg);
+}
+.reel-dev__deck {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e3e6e9, #c5cacf);
+  box-shadow: inset 0 0 0 2px #f4f5f6;
+}
+.reel-dev__keys {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 6%;
+  height: 47%;
+  border-radius: 10px;
+  background-color: #9aa1a8;
+  background-image: linear-gradient(90deg, #cfd3d7 4px, transparent 4px), linear-gradient(#cfd3d7 4px, transparent 4px);
+  background-size: 52px 52px;
+  box-shadow: inset 0 0 0 5px #cfd3d7;
+}
+.reel-dev__pad {
+  position: absolute;
+  left: 36%;
+  right: 36%;
+  top: 60%;
+  height: 28%;
+  border-radius: 14px;
+  background: #d3d7db;
+  box-shadow: inset 0 0 0 2px #aab0b6;
+}
+.reel-dev__notch {
+  position: absolute;
+  left: 44%;
+  right: 44%;
+  bottom: 0;
+  height: 10px;
+  border-radius: 0 0 12px 12px;
+  background: #aab0b6;
+}
+
+/* Страница сайта на экране устройства (логическая ширина 1000) */
+.reel-site {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+.reel-site__bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 64px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--c-line);
+}
+.reel-site__bar .brand {
+  min-height: 0;
+  font-size: 20px;
+  gap: 9px;
+}
+.reel-site__bar .brand__mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+.reel-site__bar .brand__mark svg {
+  width: 19px;
+  height: 19px;
+}
+.reel-site__bar .brand__owner {
+  font-size: 12px;
+}
+.reel-site__nav {
+  display: flex;
+  flex: 1;
+  gap: 24px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--c-mute);
+}
+.reel-site__theme {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 50%;
+  color: var(--c-ink);
+}
+.reel-site__theme svg {
+  width: 20px;
+  height: 20px;
+}
+.reel-site__hero {
+  position: absolute;
+  left: 40px;
+  top: 108px;
+  width: 500px;
+}
+.reel-site__title {
+  margin: 0 0 18px;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+.reel-site__lead {
+  margin: 0 0 56px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--c-mute);
+}
+.reel-site__label {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-mute);
+}
+.reel-site__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reel-site__panel {
+  position: absolute;
+  right: 28px;
+  top: 84px;
+  box-shadow: var(--c-shadow-lift);
+  border-radius: 24px;
+}
+.reel-site__panel .asst__panel {
+  position: relative;
+  border-radius: 24px;
+}
+
+/* Кабинет менеджера на экране устройства */
+.reel-cabv__tab {
+  color: var(--c-ink);
+  font-weight: 700;
+}
+.reel-cabv__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px 28px;
+}
+.reel-cabv__list {
+  border: 1px solid var(--c-line);
+  border-radius: 18px;
+  background: var(--c-surface);
+  overflow: hidden;
+}
+.reel-cabv__list .reel-cab__list {
+  padding: 14px;
+}
+.reel-cabv__card {
+  align-self: start;
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--c-line);
+  border-radius: 18px;
+  background: var(--c-surface);
+}
+.reel-cabv__card h3 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.reel-cabv__card .btn-solid {
+  justify-self: start;
+}

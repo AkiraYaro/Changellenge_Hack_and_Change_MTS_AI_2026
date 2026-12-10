@@ -1,0 +1,215 @@
+/*
+  Система токенов витрины /site: цвет, типографика, отступы, радиусы, слои, движение.
+  Токены лежат на :root (нужны и для полосы прокрутки страницы); тёмная тема включается
+  атрибутом data-theme="dark" (его ставит theme.ts только на витрине) или системной настройкой.
+  Имена: --c-* цвет, --fs-* кегль, --sp-* отступ, --r-* радиус, --z-* слой, --dur-* / --ease-* / --dist-* движение.
+*/
+
+:root {
+  /* ---------- Цвет: светлая тема ---------- */
+  --c-paper: #ffffff;
+  --c-surface: #f2f3f7;
+  --c-sunk: #eceef3;
+  --c-float: #ffffff;
+  --c-ink: #1d2023;
+  --c-mute: #626c77;
+  --c-faint: #969fa8;
+  --c-line: rgba(188, 195, 208, 0.5);
+  --c-line-strong: #bbc1c7;
+  --c-red: #ff0032;
+  --c-red-hover: #e6002d;
+  --c-red-text: #d4002a;
+  --c-red-soft: #ffe5ea;
+  --c-link: #0070e5;
+  --c-link-hover: #007cff;
+  --c-slab: #1d2023;
+  --c-slab-raise: #2c3135;
+  --c-slab-ink: #fafafa;
+  --c-slab-mute: #969fa8;
+  --c-slab-line: rgba(255, 255, 255, 0.14);
+  --c-ok: #0b7d2d;
+  --c-ok-accent: #26cd58;
+  --c-focus: #007cff;
+  --c-on-red: #ffffff;
+  --c-on-dark: #ffffff;
+  --c-photo: #ffffff; /* фон под фото товара: не зависит от темы */
+  --c-focus-dark: #45b6fc;
+  --c-wash-dark: rgba(255, 255, 255, 0.14);
+  --c-wash-dark-soft: rgba(255, 255, 255, 0.08);
+  --c-line-dark-strong: rgba(255, 255, 255, 0.45);
+  --c-ring-dark: rgba(255, 255, 255, 0.85);
+  --c-tour-dim: rgba(0, 0, 0, 0.68);
+  --c-overlay: rgba(29, 32, 35, 0.4);
+  --c-scrim: rgba(29, 32, 35, 0.6);
+  --c-mark: rgba(255, 205, 40, 0.5);
+  --c-mark-ink: #1d2023;
+  --c-red-glow: rgba(255, 0, 50, 0.55);
+  --c-shadow: 0 1px 2px rgba(29, 32, 35, 0.06), 0 18px 44px -22px rgba(29, 32, 35, 0.34);
+  --c-shadow-lift: 0 2px 4px rgba(29, 32, 35, 0.06), 0 30px 70px -26px rgba(29, 32, 35, 0.45);
+  --c-thumb: #bbc1c7;
+
+  /* ---------- Типографика (Golos Text, веса 400 / 500 / 700) ---------- */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.1875rem;
+  --fs-lg: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem);
+  --fs-xl: clamp(1.7rem, 1.2rem + 1.9vw, 2.6rem);
+  --fs-2xl: clamp(2.1rem, 1.3rem + 3.2vw, 3.75rem);
+  --fs-hero: clamp(2.45rem, 1.4rem + 4.9vw, 5rem);
+  --lh-tight: 1.04;
+  --lh-head: 1.14;
+  --lh-body: 1.55;
+  --track-head: -0.032em;
+
+  /* ---------- Отступы (шаг 4 px) ---------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+  --sp-9: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --gutter: clamp(1rem, 4vw, 2.25rem);
+  --measure: 40rem;
+  --page-max: 80rem;
+
+  /* ---------- Радиусы ---------- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* ---------- Слои ---------- */
+  --z-header: 40;
+  --z-dock: 50;
+  --z-launcher: 60;
+  --z-panel: 70;
+  --z-menu: 80;
+  --z-full: 90;
+  --z-toast: 110;
+  --z-tour: 120;
+
+  /* ---------- Движение ---------- */
+  --ease-out: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --ease-inout: cubic-bezier(0.6, 0, 0.2, 1);
+  --dur-fast: 140ms; /* наведение, нажатие, фокус: 120-180 */
+  --dur-ui: 260ms; /* панели, меню, раскрытие: 220-320 */
+  --dur-flow: 480ms; /* переход вопрос -> диалог: 350-550 */
+  --dur-reveal: 380ms; /* первое появление блоков: 300-450 */
+  --dur-mark: 900ms; /* подсветка найденного места */
+  --dist-sm: 4px;
+  --dist-md: 12px;
+  --dist-lg: 28px;
+
+  /* Размер шапки нужен якорям и оболочке */
+  --btn-h: 2.75rem; /* 44 px, обычная кнопка */
+  --btn-h-lg: 3.25rem; /* 52 px, крупная */
+  --header-h: 4.25rem;
+  --panel-w: 26.5rem;
+}
+
+/* ---------- Тёмная тема ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --c-paper: #000000;
+    --c-surface: #1d2023;
+    --c-sunk: #2c3135;
+    --c-float: #2c3135;
+    --c-ink: #fafafa;
+    --c-mute: #969fa8;
+    --c-faint: #7f8c99;
+    --c-line: rgba(127, 140, 153, 0.35);
+    --c-line-strong: rgba(127, 140, 153, 0.6);
+    --c-red: #ff0032;
+    --c-red-hover: #ff3358;
+    --c-red-text: #ff5473;
+    --c-red-soft: #3a0a14;
+    --c-link: #45b6fc;
+    --c-link-hover: #7accff;
+    --c-slab: #1d2023;
+    --c-slab-raise: #2c3135;
+    --c-ok: #26cd58;
+    --c-ok-accent: #26cd58;
+    --c-focus: #45b6fc;
+    --c-mark: rgba(255, 190, 30, 0.34);
+    --c-mark-ink: #fafafa;
+    --c-overlay: rgba(0, 0, 0, 0.6);
+    --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 20px 50px -20px rgba(0, 0, 0, 0.9);
+    --c-shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 34px 80px -28px rgba(0, 0, 0, 1);
+    --c-thumb: #434a51;
+  }
+}
+:root[data-theme='dark'] {
+  --c-paper: #000000;
+  --c-surface: #1d2023;
+  --c-sunk: #2c3135;
+  --c-float: #2c3135;
+  --c-ink: #fafafa;
+  --c-mute: #969fa8;
+  --c-faint: #7f8c99;
+  --c-line: rgba(127, 140, 153, 0.35);
+  --c-line-strong: rgba(127, 140, 153, 0.6);
+  --c-red: #ff0032;
+  --c-red-hover: #ff3358;
+  --c-red-text: #ff5473;
+  --c-red-soft: #3a0a14;
+  --c-link: #45b6fc;
+  --c-link-hover: #7accff;
+  --c-slab: #1d2023;
+  --c-slab-raise: #2c3135;
+  --c-ok: #26cd58;
+  --c-ok-accent: #26cd58;
+  --c-focus: #45b6fc;
+  --c-mark: rgba(255, 190, 30, 0.34);
+  --c-mark-ink: #fafafa;
+  --c-overlay: rgba(0, 0, 0, 0.6);
+  --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 20px 50px -20px rgba(0, 0, 0, 0.9);
+  --c-shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 34px 80px -28px rgba(0, 0, 0, 1);
+  --c-thumb: #434a51;
+}
+
+/* ---------- Уменьшение движения: пространственные сдвиги уходят, остаются смена цвета и прозрачности ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dist-sm: 0px;
+    --dist-md: 0px;
+    --dist-lg: 0px;
+    --dur-flow: 1ms;
+    --dur-reveal: 1ms;
+    --dur-mark: 1ms;
+  }
+}
+
+/* ---------- Подключение токенов к общим именам styles.css, только внутри витрины ---------- */
+.site {
+  --bg: var(--c-paper);
+  --surface: var(--c-surface);
+  --surface-2: var(--c-sunk);
+  --ink: var(--c-ink);
+  --ink-2: var(--c-mute);
+  --line: var(--c-line);
+  --line-strong: var(--c-line-strong);
+  --accent: var(--c-red);
+  --accent-strong: var(--c-red-hover);
+  --accent-soft: var(--c-red-soft);
+  --ok: var(--c-ok);
+  --focus: var(--c-focus);
+  --scroll-thumb: var(--c-thumb);
+  --radius: var(--r-md);
+  --radius-sm: var(--r-sm);
+
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  min-height: 100dvh;
+}
+:root:has(.site) {
+  background: var(--c-paper);
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}

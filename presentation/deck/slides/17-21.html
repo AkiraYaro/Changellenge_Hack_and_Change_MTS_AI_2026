@@ -1,0 +1,176 @@
+<style>
+  .a{position:absolute}
+  .eyebrow{font:600 16px/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--g2)}
+</style>
+<!-- ========== 19. Примеры работы ========== -->
+<section class="slide" data-n="19" data-label="Примеры работы">
+  <h1 class="title">Три вопроса — три разных<br>поведения консультанта</h1>
+
+  <div class="p" style="--x:120;--y:320"><span class="pill red" style="font-size:16px">Сравнение товаров</span></div>
+  <div class="p h" style="--x:120;--y:372;--w:540;font-size:22px">«Сравни iRZ ATM21 и Антей»</div>
+  <shot slot="17-example-compare" x="120" y="420" w="540" h="390" caption="Пример 1: сравнение двух товаров с ценами из каталога, ниже — блоки товаров, диаграммы и таблицы" />
+  <ul class="p list ex" style="--x:120;--y:840;--w:540"><li>Диаграмма цен и таблица под ответом</li><li>Карточки товаров с переходом</li><li>Без уточняющего вопроса</li></ul>
+
+  <div class="p" style="--x:690;--y:320"><span class="pill black" style="font-size:16px">Честный отказ</span></div>
+  <div class="p h" style="--x:690;--y:372;--w:540;font-size:22px">Вопрос, которого нет в базе</div>
+  <shot slot="17-example-refusal" x="690" y="420" w="540" h="390" caption="Пример 2: честный отказ и предложение связаться со специалистом" />
+  <ul class="p list ex" style="--x:690;--y:840;--w:540"><li>Не выдумывает факты и цены</li><li>Предлагает связаться со специалистом</li><li>Вопрос — в журнал пробелов</li></ul>
+
+  <div class="p" style="--x:1260;--y:320"><span class="pill red" style="font-size:16px">Консультация и заявка</span></div>
+  <div class="p h" style="--x:1260;--y:372;--w:540;font-size:22px">«Как выйти на оптовый рынок?»</div>
+  <shot slot="17-example-lead" x="1260" y="420" w="540" h="390" caption="Пример 3: оптовый рынок — консультант учёл регион и мощность и уточняет ценовую категорию, варианты кнопками" />
+  <ul class="p list ex" style="--x:1260;--y:840;--w:540"><li>Уточняющий вопрос с кнопками</li><li>Карточка клиента заполняется сама</li><li>Форма заявки и сводка менеджеру</li></ul>
+  <style>.ex{display:flex;flex-direction:column;gap:12px;font:400 18px/1.3 var(--body);color:var(--ink)}</style>
+</section>
+
+<!-- ========== 20. Безопасность и поставка ========== -->
+<section class="slide" data-n="20" data-label="Безопасность и поставка">
+  <h1 class="title">Закрыто, ограничено,<br>запускается одной командой</h1>
+
+  <div class="p" style="--x:120;--y:320;--w:820;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card sc"><span class="dot"></span><div class="h">Общий вход на стенде</div><div class="t">htpasswd и подписанная cookie; без входа закрыты страницы и API</div></div>
+    <div class="card sc"><span class="dot"></span><div class="h">Лимит частоты</div><div class="t">20 сообщений в минуту с одного адреса (настраивается)</div></div>
+    <div class="card sc"><span class="dot"></span><div class="h">Модель не управляет страницей</div><div class="t">Блоки — по схеме, ссылки — только на известные страницы</div></div>
+    <div class="card sc"><span class="dot"></span><div class="h">Изоляция виджета</div><div class="t">Shadow DOM: стили сайта и консультанта не смешиваются</div></div>
+    <div class="card sc"><span class="dot"></span><div class="h">Секреты — только в .env</div><div class="t">Ключей нет в репозитории и в сборке сабмита</div></div>
+    <div class="card sc"><span class="dot"></span><div class="h">Данные кейса не публикуются</div><div class="t">База знаний и эталоны остаются локально</div></div>
+  </div>
+  <style>
+    .sc{height:198px;padding:28px;border-radius:26px}
+    .sc .h{margin-top:16px;font-size:21px;line-height:1.2}
+    .sc .t{margin-top:12px;font-size:16px;line-height:1.35}
+    .dl{height:72px}
+    .dl b{display:block;font:600 19px/1.2 var(--body);color:#fff}
+    .dl span{display:block;margin-top:6px;font:400 16px/1.3 var(--body);color:var(--g3)}
+  </style>
+
+  <div class="p card black" style="--x:980;--y:320;--w:820;--h:640;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:38px;color:var(--g3)">Поставка</div>
+    <div class="a" style="left:40px;top:74px;width:740px;height:84px;border-radius:18px;background:var(--d2);font:500 26px/84px var(--body);color:#fff;padding-left:28px">$ docker compose up --build</div>
+    <div class="a" style="left:40px;top:190px;width:740px">
+      <div class="dl"><b style="color:var(--red)">/health → ready</b><span>индекс построен — сервис готов</span></div>
+      <div class="dl"><b>/  ·  /site  ·  /history</b><span>чат, демо-сайт с виджетом, кабинет менеджера</span></div>
+      <div class="dl"><b>tools/build_submission.py</b><span>ZIP сабмита одной командой, ядро плоскими модулями</span></div>
+      <div class="dl"><b>data/requirements.txt</b><span>только разрешённые платформой зависимости и версии</span></div>
+      <div class="dl"><b>offline_checks.py</b><span>проверки без модели перед каждой отправкой</span></div>
+      <div class="dl"><b>tools/mock_proxy.py</b><span>заглушка прокси: демо всего потока без ключа</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 21. Сценарий внедрения ========== -->
+<section class="slide" data-n="21" data-label="Сценарий внедрения">
+  <h1 class="title">Подключается по уровням —<br>от одного тега до действий</h1>
+
+  <div class="p card" style="--x:120;--y:480;--w:540;--h:300;padding:32px;border-radius:30px">
+    <div class="lv" style="color:var(--red)">Уровень 1</div>
+    <div class="hd lvh">Чат</div>
+    <div class="t lvt">Один тег &lt;script&gt; на любой странице. Ответы по базе знаний, заявка менеджеру</div>
+  </div>
+  <div class="p card black" style="--x:690;--y:400;--w:540;--h:380;padding:32px;border-radius:30px">
+    <div class="lv" style="color:var(--g3)">Уровень 2</div>
+    <div class="hd lvh">Чат знает страницу</div>
+    <div class="t lvt">Видит, где клиент; даёт ссылки на места, подсвечивает фразу-источник. Нужно описание страниц</div>
+  </div>
+  <div class="p card red" style="--x:1260;--y:320;--w:540;--h:460;padding:32px;border-radius:30px">
+    <div class="lv" style="color:#fff">Уровень 3</div>
+    <div class="hd lvh">Чат с действиями</div>
+    <div class="t lvt">Переходы, гид по странице, подсветка элементов, фильтр магазина. Только с согласия клиента</div>
+  </div>
+  <style>
+    .lv{font:600 15px/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase}
+    .lvh{margin-top:16px;font-size:30px;line-height:1.15}
+    .lvt{margin-top:16px;font-size:19px;line-height:1.4}
+    .card.red .lvt{color:#fff}
+    .bt{height:150px;padding:24px;border-radius:24px}
+    .bt .h{margin-top:0;font-size:20px;display:flex;gap:12px;align-items:center}
+    .bt .t{margin-top:12px;font-size:16px;line-height:1.35}
+  </style>
+
+  <div class="p" style="--x:120;--y:810;--w:1680;display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+    <div class="card bt"><div class="h"><span class="dot"></span>LeadSink → CRM</div><div class="t">Заявки в JSONL-файл или webhook; CRM МТС — без правок ядра</div></div>
+    <div class="card bt"><div class="h"><span class="dot"></span>Журнал пробелов</div><div class="t">Вопросы без ответа → редактор пополняет базу знаний</div></div>
+    <div class="card bt"><div class="h"><span class="dot"></span>Голос в виджете</div><div class="t">Вопрос голосом, ответ текстом и блоками</div></div>
+    <div class="card bt"><div class="h"><span class="dot"></span>Выгрузка CSV</div><div class="t">Заявки и журнал — из кабинета менеджера</div></div>
+  </div>
+</section>
+
+<!-- ========== 22. Ограничения и развитие ========== -->
+<section class="slide" data-n="22" data-label="Ограничения и развитие">
+  <h1 class="title">Что ещё не проверено<br>и куда растём</h1>
+
+  <div class="p card" style="--x:120;--y:320;--w:800;--h:640;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:36px">Ограничения — честно</div>
+    <div class="a" style="left:40px;top:76px;width:720px">
+      <div class="lim"><b>Качество вне платформы не измерено</b><span>По оценкам платформы; стенд на той же Qwen3.8-27B, но у другого провайдера</span></div>
+      <div class="lim"><b>Блоки страниц проверены на заглушке</b><span>С моделью — выборочно на демо-стенде</span></div>
+      <div class="lim"><b>Лимит частоты в памяти процесса</b><span>Для нескольких экземпляров нужен общий счётчик</span></div>
+      <div class="lim"><b>Голос не проверен на телефоне</b><span>Только настольные браузеры</span></div>
+      <div class="lim"><b>Лимиты провайдера стенда</b><span>Модель через OpenAI-совместимый сервис (DeepInfra); при превышении — задержка</span></div>
+      <div class="lim"><b>Сессия не переживает перезагрузку</b><span>Намеренно: каждый разговор — с чистого листа</span></div>
+    </div>
+  </div>
+  <style>
+    .lim{height:92px;border-bottom:1px solid var(--line)}
+    .lim:last-child{border-bottom:0}
+    .lim b{display:block;font:600 20px/1.2 var(--body);color:var(--ink)}
+    .lim span{display:block;margin-top:8px;font:400 16px/1.35 var(--body);color:var(--g2)}
+    .dv{height:136px;padding:26px 32px;border-radius:26px;display:grid;grid-template-columns:96px 1fr;align-items:start}
+    .dv .dn{font:500 28px/1.1 var(--head);color:var(--red)}
+    .dv .h{font-size:22px}
+    .dv .t{margin-top:10px;font-size:17px;line-height:1.35}
+    .dv.hot .dn,.dv.hot .h,.dv.hot .t{color:#fff}
+  </style>
+
+  <div class="p eyebrow" style="--x:980;--y:322">Развитие</div>
+  <div class="p" style="--x:980;--y:360;--w:820;display:flex;flex-direction:column;gap:16px">
+    <div class="card red dv hot"><span class="dn">P4</span><div><div class="h">Режим для менеджеров МТС</div><div class="t">Консультант помогает сотруднику: подсказки по клиенту и продуктам</div></div></div>
+    <div class="card white dv"><span class="dn"><i class="ar rd"></i></span><div><div class="h">Порог отказа</div><div class="t">Настраиваемая граница, когда честнее сказать «не знаю»</div></div></div>
+    <div class="card white dv"><span class="dn"><i class="ar rd"></i></span><div><div class="h">Манифест страниц</div><div class="t">Сайт сам описывает места для ссылок и действий</div></div></div>
+    <div class="card white dv"><span class="dn"><i class="ar rd"></i></span><div><div class="h">Интеграция с CRM</div><div class="t">Заявка со сводкой — сразу в карточку сделки</div></div></div>
+  </div>
+</section>
+
+<!-- ========== 23. Команда ========== -->
+<section class="slide" data-n="23" data-label="Команда">
+  <h1 class="title">Команда проекта</h1>
+  <p class="p" style="--x:120;--y:222;--w:1200;font-size:24px;line-height:1.4;color:var(--g2)">Кто за что отвечал: от поиска по базе знаний до интерфейса и кабинета менеджера</p>
+  <!-- @team -->
+</section>
+
+<!-- ========== 24. Финал ========== -->
+<section class="slide redbg" data-n="24" data-label="Попробуйте сами">
+  <h1 class="a" style="left:120px;top:190px;font:500 88px/1.12 var(--head);letter-spacing:-.04em;color:#fff;white-space:nowrap">Спросите консультанта<br>сами — он покажет</h1>
+
+  <div class="p card white" style="--x:120;--y:560;--w:820;--h:300;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:40px;color:var(--red)">Интерфейс</div>
+    <a class="a" href="https://energytool.armacode.org" style="left:40px;top:84px;width:740px;font:500 40px/1.2 var(--head);letter-spacing:-.03em;color:var(--black)">energytool.armacode.org</a>
+    <div class="a t" style="left:40px;top:176px;width:740px;font-size:18px">Открыт без входа: <a href="https://energytool.armacode.org/chat" style="color:var(--link);font-weight:600">/chat</a> — отладка, <a href="https://energytool.armacode.org/site" style="color:var(--link);font-weight:600">/site</a> — витрина, <a href="https://energytool.armacode.org/history" style="color:var(--link);font-weight:600">/history</a> — кабинет</div>
+  </div>
+  <div class="p card black" style="--x:980;--y:560;--w:820;--h:300;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:40px;color:var(--g3)">Репозиторий</div>
+    <a class="a" href="https://github.com/I14ks/Hack_and_Change_Golds_MTS_2026" style="left:40px;top:84px;width:740px;font:500 27px/1.3 var(--head);letter-spacing:-.03em;color:#fff">github.com/I14ks/<br>Hack_and_Change_Golds_MTS_2026</a>
+    <div class="a t" style="left:40px;top:176px;width:740px;font-size:18px">README: запуск, проверки, сборка ZIP</div>
+  </div>
+  <div class="p" style="--x:120;--y:900;--w:1500;font:500 22px/1.3 var(--body);color:#fff">Попросите сравнить модемы, спросите про оптовый рынок, нажмите «Действия на странице»</div>
+</section>
+
+
+<!-- ========== 25. QR-коды ========== -->
+<section class="slide dark" data-n="25" data-label="Ссылки">
+  <h1 class="title">Наведите камеру — и попробуйте</h1>
+
+  <a class="p" href="https://energytool.armacode.org" style="--x:330;--y:262;--w:480;--h:480;background:#fff;border-radius:32px;display:block"><qr name="stand" /></a>
+  <a class="p" href="https://drive.google.com/file/d/1Jhib4va2379k6vG6FJQO36rd6pV_x0z2/view?usp=sharing" style="--x:1110;--y:262;--w:480;--h:480;background:#fff;border-radius:32px;display:block"><qr name="showreel" /></a>
+
+  <div class="p" style="--x:220;--y:776;--w:700;text-align:center">
+    <div style="font:500 44px/1.15 var(--head);letter-spacing:-.03em;color:#fff">Демо-стенд</div>
+    <div style="font:600 26px/1.3 var(--body);color:var(--red);margin-top:12px">energytool.armacode.org</div>
+    <div class="t" style="margin-top:8px;font-size:20px">Открыт без входа: чат, демо-сайт, кабинет</div>
+  </div>
+  <div class="p" style="--x:1000;--y:776;--w:700;text-align:center">
+    <div style="font:500 44px/1.15 var(--head);letter-spacing:-.03em;color:#fff">Шоурил</div>
+    <div style="font:600 26px/1.3 var(--body);color:var(--red);margin-top:12px">drive.google.com</div>
+    <div class="t" style="margin-top:8px;font-size:20px">Видео, 1 минута</div>
+  </div>
+</section>

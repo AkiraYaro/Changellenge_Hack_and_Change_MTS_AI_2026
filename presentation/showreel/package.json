@@ -1,0 +1,14 @@
+{
+  "name": "energytool-showreel-render",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Покадровый рендер ролика: страница frontend/showreel.html, перемотка window.__seek, ffmpeg",
+  "scripts": {
+    "render": "node render.mjs",
+    "stills": "node render.mjs --stills"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

@@ -1,0 +1,167 @@
+<!-- ========== 1. Титул и порядок проверки ========== -->
+<section class="slide over-red" data-n="1" data-label="Hack&amp;Change 2026 · кейс МТС True Tech">
+  <div class="p" style="--x:1250;--y:-60;--w:760;--h:1200;background:var(--red);border-radius:96px"></div>
+  <h1 class="title" style="top:150px;font-size:72px;line-height:1.12;letter-spacing:-.04em">ИИ-консультант для<br>сайта МТС Energytool</h1>
+  <p class="p" style="--x:120;--y:350;--w:1000;font-size:26px;line-height:1.42;color:var(--g2)">Понимает задачу клиента, задаёт уточняющие вопросы, подбирает продукт и показывает ответ: инфографика, товары каталога и ссылки на нужное место страницы прямо в окне чата.</p>
+
+  <a class="p card" href="https://github.com/I14ks/Hack_and_Change_Golds_MTS_2026" style="--x:120;--y:498;--w:540;--h:124;padding:20px 28px">
+    <div class="t" style="font-size:18px">Репозиторий</div>
+    <div style="font:600 17px/1.3 var(--body);color:var(--link);margin-top:6px;white-space:nowrap">github.com/I14ks/Hack_and_Change_Golds_MTS_2026</div>
+  </a>
+  <div class="p card ink" style="--x:680;--y:498;--w:520;--h:124;padding:20px 28px">
+    <div class="t" style="font-size:18px">Демо-стенд · открыт без входа</div>
+    <a href="https://energytool.armacode.org" style="display:block;font:600 22px/1.3 var(--body);color:#fff;margin-top:4px">energytool.armacode.org</a>
+    <div class="t" style="font-size:15px;margin-top:2px">Qwen3.8-27B, как на платформе</div>
+  </div>
+
+  <div class="p hd" style="--x:120;--y:650;font-size:24px">Порядок проверки</div>
+  <ol class="p list" style="--x:120;--y:696;--w:1110;list-style:none;font-size:20px;line-height:1.3;counter-reset:s">
+    <li style="align-items:center;margin-bottom:12px"><span class="stepn" style="background:var(--red)">1</span><span>Стенд <a class="lnk" href="https://energytool.armacode.org">energytool.armacode.org</a> — ссылка на сайт, вход не нужен</span></li>
+    <li style="align-items:center;margin-bottom:12px"><span class="stepn">2</span><span>Локально: <b style="font-weight:600">docker compose up --build</b> → localhost:8000 (без ключа — заглушка прокси)</span></li>
+    <li style="align-items:center;margin-bottom:12px"><span class="stepn">3</span><span>Сценарий: вопрос → уточнение кнопками → заявка → резюме (README, «Порядок проверки»)</span></li>
+    <li style="align-items:center;margin-bottom:12px"><span class="stepn">4</span><span><a class="lnk" href="https://energytool.armacode.org/chat">/chat</a> — чат с режимом отладки: этапы и время, документы базы, карточка клиента</span></li>
+    <li style="align-items:center;margin-bottom:12px"><span class="stepn">5</span><span><a class="lnk" href="https://energytool.armacode.org/site">/site</a> — демо-сайт с виджетом; <a class="lnk" href="https://energytool.armacode.org/history">/history</a> — кабинет менеджера</span></li>
+    <li style="align-items:center"><span class="stepn">6</span><span>Шоурил · видео 1 мин · <a class="lnk" href="https://drive.google.com/file/d/1Jhib4va2379k6vG6FJQO36rd6pV_x0z2/view?usp=sharing">drive.google.com</a></span></li>
+  </ol>
+  <style>
+    .stepn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px/30px var(--body);text-align:center}
+    .list li:has(.stepn)::before{display:none}
+  </style>
+
+  <!-- Макет ответа справа -->
+  <div class="p" style="--x:1320;--y:128;font:500 30px/1.2 var(--head);letter-spacing:-.02em;color:#fff">Ответ, который видно</div>
+  <div class="p" style="--x:1500;--y:206;--w:340;--h:60;background:var(--black);border-radius:24px 6px 24px 24px;color:#fff;font:500 20px/60px var(--body);padding:0 22px">Сравни модемы для АСКУЭ</div>
+  <div class="p" style="--x:1320;--y:288;--w:520;background:#fff;border-radius:6px 32px 32px 32px;padding:26px 32px 28px;box-shadow:0 20px 60px rgba(120,0,20,.25)">
+    <div style="font:400 19px/1.35 var(--body);color:var(--ink)">Сравнила модели из каталога. Главное отличие — тип связи и цена:</div>
+    <div style="font:600 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--g3);margin:20px 0 12px">Цена по каталогу</div>
+    <div style="display:grid;grid-template-columns:84px 1fr;row-gap:10px;align-items:center;font:500 16px/1 var(--body);color:var(--g2)">
+      <span>Модель A</span><span style="height:26px;width:100%;background:var(--red);border-radius:8px"></span>
+      <span>Модель B</span><span style="height:26px;width:72%;background:var(--ink);border-radius:8px"></span>
+      <span>Модель C</span><span style="height:26px;width:48%;background:var(--g4);border-radius:8px"></span>
+    </div>
+    <div style="height:1px;background:var(--line);margin:20px 0 6px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;font:600 14px/34px var(--body);color:var(--g3);letter-spacing:.04em"><span>Модель</span><span>Связь</span><span>Раздел</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;height:30px;margin-bottom:2px"><span class="sk dk" style="width:64px"></span><span class="sk" style="width:90px"></span><span class="sk" style="width:76px"></span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;height:30px;margin-bottom:2px"><span class="sk dk" style="width:64px"></span><span class="sk" style="width:70px"></span><span class="sk" style="width:76px"></span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;height:30px"><span class="sk dk" style="width:64px"></span><span class="sk" style="width:84px"></span><span class="sk" style="width:76px"></span></div>
+    <div class="pill" style="color:var(--link);margin-top:16px;font-size:16px;padding:8px 16px;gap:8px"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="#0070E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Раздел «Виды связи» на странице</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+      <div style="background:var(--surf);border-radius:16px;padding:10px;display:flex;gap:9px;align-items:center"><span style="width:34px;height:34px;border-radius:9px;background:var(--line);flex:none"></span><span style="flex:1"><span class="sk dk" style="width:100%;height:9px;margin-bottom:6px"></span><span class="sk rd" style="width:60%;height:9px"></span></span></div>
+      <div style="background:var(--surf);border-radius:16px;padding:10px;display:flex;gap:9px;align-items:center"><span style="width:34px;height:34px;border-radius:9px;background:var(--line);flex:none"></span><span style="flex:1"><span class="sk dk" style="width:100%;height:9px;margin-bottom:6px"></span><span class="sk rd" style="width:60%;height:9px"></span></span></div>
+      <div style="background:var(--surf);border-radius:16px;padding:10px;display:flex;gap:9px;align-items:center"><span style="width:34px;height:34px;border-radius:9px;background:var(--line);flex:none"></span><span style="flex:1"><span class="sk dk" style="width:100%;height:9px;margin-bottom:6px"></span><span class="sk rd" style="width:60%;height:9px"></span></span></div>
+    </div>
+  </div>
+  <div class="p flex" style="--x:1320;--y:922;gap:10px"><span class="pill white" style="color:var(--red)">Инфографика</span><span class="pill white" style="color:var(--red)">Товары</span><span class="pill white" style="color:var(--red)">Ссылки на места</span></div>
+</section>
+
+<!-- ========== 2. Проблема и пользователь ========== -->
+<section class="slide" data-n="2" data-label="Проблема и пользователь">
+  <h1 class="title">Клиент приходит с проблемой,<br>а не с названием продукта</h1>
+
+  <div class="p card red" style="--x:120;--y:340;--w:520;--h:610;padding:40px">
+    <div style="font:500 74px/1 var(--head);letter-spacing:-.05em;color:#fff">≈ 400 тыс.</div>
+    <div style="font:500 24px/1.35 var(--body);margin-top:28px">компаний малого, среднего и крупного бизнеса — потенциальные клиенты Energytool</div>
+    <div style="height:2px;background:rgba(255,255,255,.4);margin:34px 0"></div>
+    <div class="t" style="font-size:20px">Ретейл, сельское хозяйство, торговые центры, ресурсоснабжающие организации.</div>
+    <div class="t" style="font-size:20px;margin-top:26px">Чтобы выбрать решение, нужно разбираться в тарифах, ценовых категориях, пиковых часах, приборах учёта и законодательстве. Большинство посетителей сайта — не энергетики.</div>
+  </div>
+
+  <div class="p" style="--x:680;--y:340;--w:1120;display:grid;grid-template-columns:repeat(3,360px);grid-auto-rows:200px;gap:20px">
+    <div class="card"><span class="dot" style="margin-bottom:16px"></span><div class="h" style="font-size:23px">Малый и средний бизнес</div><div class="t" style="margin-top:10px">Выросли счета: сменить ценовую категорию, учесть пиковые часы, выбрать счётчик</div></div>
+    <div class="card"><span class="dot" style="margin-bottom:16px"></span><div class="h" style="font-size:23px">Энергетики предприятий</div><div class="t" style="margin-top:10px">Наладить учёт энергоресурсов и найти потери</div></div>
+    <div class="card"><span class="dot" style="margin-bottom:16px"></span><div class="h" style="font-size:23px">Правления СНТ</div><div class="t" style="margin-top:10px">Счётчики в каждом доме, удалённое отключение неплательщиков</div></div>
+    <div class="card"><span class="dot" style="margin-bottom:16px"></span><div class="h" style="font-size:23px">Сетевые организации</div><div class="t" style="margin-top:10px">Найти хищения: вмешательство в счётчики, незаконные подключения</div></div>
+    <div class="card"><span class="dot" style="margin-bottom:16px"></span><div class="h" style="font-size:23px">Менеджеры МТС</div><div class="t" style="margin-top:10px">Быстро получить точный ответ на вопрос клиента о продуктах</div></div>
+    <div class="card black"><div class="hd" style="color:var(--red);font-size:20px;margin-bottom:14px">Что ждёт МТС</div><div style="font:500 21px/1.35 var(--body)">Больше качественных заявок, с которыми менеджер сразу ведёт предметный разговор</div></div>
+  </div>
+
+  <div class="p card white flex ac" style="--x:680;--y:790;--w:1120;--h:160;padding:0 36px;gap:30px">
+    <div style="flex:1"><div class="kick" style="color:var(--g2)">Сейчас</div><div style="font:400 21px/1.35 var(--body);margin-top:10px">Форма на сайте → пресейл выясняет задачу по телефону с нуля</div></div>
+    <i class="ar rd" style="width:50px;height:32px"></i>
+    <div style="flex:1"><div class="kick" style="color:var(--red)">С консультантом</div><div style="font:500 21px/1.35 var(--body);margin-top:10px;color:var(--black)">Клиент описывает задачу своими словами → менеджер получает заявку с резюме</div></div>
+  </div>
+</section>
+
+<!-- ========== 3. Решение ========== -->
+<section class="slide" data-n="3" data-label="Решение">
+  <h1 class="title">Консультант ведёт клиента<br>от проблемы до заявки</h1>
+
+  <svg class="p" style="--x:120;--y:296;--w:1680;--h:44" viewBox="0 0 1680 44">
+    <line x1="30" y1="22" x2="1650" y2="22" stroke="#E2E5EB" stroke-width="3"/>
+    <line x1="30" y1="22" x2="1010" y2="22" stroke="#1D2023" stroke-width="3"/>
+    <line x1="1010" y1="22" x2="1650" y2="22" stroke="#E2E5EB" stroke-width="3"/>
+    <g font-family="Onest" font-weight="700" font-size="16" text-anchor="middle" fill="#fff">
+      <circle cx="30" cy="22" r="15" fill="#1D2023"/><text x="30" y="28">1</text>
+      <circle cx="314" cy="22" r="15" fill="#1D2023"/><text x="314" y="28">2</text>
+      <circle cx="598" cy="22" r="15" fill="#1D2023"/><text x="598" y="28">3</text>
+      <circle cx="882" cy="22" r="17" fill="#FF0032"/><text x="882" y="28">4</text>
+      <circle cx="1166" cy="22" r="15" fill="#1D2023"/><text x="1166" y="28">5</text>
+      <circle cx="1450" cy="22" r="15" fill="#1D2023"/><text x="1450" y="28">6</text>
+    </g>
+  </svg>
+  <div class="p" style="--x:120;--y:356;--w:1680;display:grid;grid-template-columns:repeat(6,260px);gap:24px">
+    <div class="card" style="height:290px"><div class="h" style="font-size:23px">Описывает задачу</div><div class="t" style="margin-top:20px;font-size:19px">Своими словами, без терминов: «выросли счета за свет»</div></div>
+    <div class="card" style="height:290px"><div class="h" style="font-size:23px">Получает уточнение</div><div class="t" style="margin-top:20px;font-size:19px">Один вопрос о главном параметре и кнопки ответов, включая «Не знаю»</div></div>
+    <div class="card" style="height:290px"><div class="h" style="font-size:23px">Подбор продукта</div><div class="t" style="margin-top:20px;font-size:19px">Только из базы знаний Energytool, простым языком, от лица компании</div></div>
+    <div class="card red" style="height:290px;position:relative"><div class="h" style="font-size:23px">Видит ответ</div><div class="t" style="margin-top:20px;font-size:19px">Диаграмма, таблица, товары каталога, ссылка на нужное место страницы</div><span class="pill white" style="position:absolute;left:28px;bottom:26px;color:var(--red);font-size:15px;font-weight:700">killer feature</span></div>
+    <div class="card" style="height:290px"><div class="h" style="font-size:23px">Оставляет заявку</div><div class="t" style="margin-top:20px;font-size:19px">Форма в чате — когда карточка квалифицирована или спросили цену</div></div>
+    <div class="card" style="height:290px"><div class="h" style="font-size:23px">Менеджер готов</div><div class="t" style="margin-top:20px;font-size:19px">Заявка с карточкой клиента и структурированным резюме диалога</div></div>
+  </div>
+
+  <div class="p" style="--x:120;--y:690;--w:1680;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:20px">
+    <div class="card black" style="height:250px;padding:32px"><div class="big" style="color:var(--red)">0,635</div><div class="t" style="margin-top:26px;font-size:19px">лучший Score LLM-судьи на платформе; первый сабмит — 0,527</div></div>
+    <div class="card" style="height:250px;padding:32px"><div class="big">8 + 4</div><div class="t" style="margin-top:26px;font-size:19px">видов блоков и действий на странице — закрытый проверяемый набор</div></div>
+    <div class="card" style="height:250px;padding:32px"><div class="big">31 / 23</div><div class="t" style="margin-top:26px;font-size:19px">страница демо-витрины и товара каталога, по которым ходит консультант</div></div>
+    <div class="card" style="height:250px;padding:32px"><div class="big">28</div><div class="t" style="margin-top:26px;font-size:19px">технических метрик RAG на локальном стенде и в режиме отладки</div></div>
+  </div>
+</section>
+
+<!-- ========== 4. Что сказали пользователи ========== -->
+<section class="slide" data-n="4" data-label="Опрос пользователей">
+  <h1 class="title">Опрос: сравнение — диаграммой,<br>подбор — 2–3 варианта с ценами</h1>
+
+  <div class="p card white" style="--x:120;--y:310;--w:1100;--h:630;padding:0;border-radius:32px">
+    <div class="sv-grid"><!-- @survey --></div>
+  </div>
+  <div class="p" style="--x:120;--y:958;--w:1100;font:400 16px/1.3 var(--body);color:var(--g3)">Опрос пользователей, n = 10, 15–16.11.2026. Число ответов из 10; красным — самый частый ответ</div>
+
+  <div class="p card black" style="--x:1260;--y:310;--w:540;--h:630;padding:34px 36px">
+    <div class="hd" style="font-size:26px;line-height:1.2">Что это значит<br>для консультанта</div>
+    <div class="sv-m"><span class="sv-n">5 из 10</span><div><div class="h">Диаграмма цен и таблица в чате</div><div class="t">За инфографику 5, за таблицу 2</div></div></div>
+    <div class="sv-m"><span class="sv-n">5 из 10</span><div><div class="h">2–3 товара каталога с ценами</div><div class="t">Карточки прямо в ответе</div></div></div>
+    <div class="sv-m"><span class="sv-n">5 + 3</span><div><div class="h">Товары — когда подходят под задачу</div><div class="t">Заявка не навязчиво; 3 из 10 хотят «по просьбе»</div></div></div>
+    <div class="sv-m"><span class="sv-n">3 + 3 + 2</span><div><div class="h">Ссылки на места, гид, действия на странице</div><div class="t">Помощь с навигацией нужна 8 из 10</div></div></div>
+    <div class="sv-m"><span class="sv-n">3 из 10</span><div><div class="h">Блок «пояснение термина»</div><div class="t">Термины, но с объяснением</div></div></div>
+  </div>
+  <style>
+    .sv-grid{position:absolute;inset:34px 40px 0 40px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);column-gap:44px}
+    .sv-h{font:600 20px/1.2 var(--body);color:var(--ink);margin-bottom:10px}
+    .sv-r{display:grid;grid-template-columns:232px 1fr 26px;align-items:center;height:32px;gap:12px}
+    .sv-l{font:400 15px/1.15 var(--body);color:var(--g2)}
+    .sv-b{height:12px;border-radius:6px;background:var(--surf);position:relative}
+    .sv-b i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--g4)}
+    .sv-r.top .sv-b i{background:var(--red)}
+    .sv-r.top .sv-l{color:var(--ink);font-weight:500}
+    .sv-v{font:600 17px/1 var(--body);color:var(--g2);text-align:right}
+    .sv-r.top .sv-v{color:var(--red)}
+    .sv-m{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;padding:19px 0;border-top:1px solid var(--ink)}
+    .hd + .sv-m{margin-top:22px}
+    .sv-n{font:500 25px/1.1 var(--head);letter-spacing:-.03em;color:var(--red)}
+    .sv-m .h{font-size:18px}
+    .sv-m .t{font-size:15px;margin-top:4px}
+  </style>
+</section>
+
+<!-- ========== 5. Killer feature ========== -->
+<section class="slide dark" data-n="5" data-label="Killer feature">
+  <h1 class="title">Ответ, который<br>можно увидеть</h1>
+  <p class="p" style="--x:120;--y:326;--w:620;font-size:22px;line-height:1.45;color:var(--g3)">Чат с RAG сделает каждая команда. Наш консультант показывает: прямо в окне ответа и на самой странице сайта.</p>
+
+  <div class="p" style="--x:120;--y:470;--w:620;display:flex;flex-direction:column;gap:34px">
+    <div class="flex" style="gap:26px"><div style="font:500 36px/1 var(--head);color:var(--red);flex:none;width:70px">01</div><div><div style="font:600 26px/1.2 var(--body);color:#fff">Инфографика</div><div class="t" style="margin-top:8px;font-size:19px">Диаграмма цен, таблица характеристик, шкала, чек-лист «что подготовить», пояснение термина</div></div></div>
+    <div class="flex" style="gap:26px"><div style="font:500 36px/1 var(--head);color:var(--red);flex:none;width:70px">02</div><div><div style="font:600 26px/1.2 var(--body);color:#fff">Ссылки на места страниц</div><div class="t" style="margin-top:8px;font-size:19px">Открывает страницу, прокручивает к разделу, подсвечивает фразу. Кнопка «Вернуться»</div></div></div>
+    <div class="flex" style="gap:26px"><div style="font:500 36px/1 var(--head);color:var(--red);flex:none;width:70px">03</div><div><div style="font:600 26px/1.2 var(--body);color:#fff">Товары каталога</div><div class="t" style="margin-top:8px;font-size:19px">Карточки прямо в чате, фильтр магазина, подсветка карточки на витрине</div></div></div>
+  </div>
+
+  <shot slot="04-killer-feature" x="820" y="150" w="960" h="830" dark="1" offset="30,-24" caption="Окно консультанта в расширенном режиме: ответ с диаграммой цен, таблицей сравнения и карточками товаров" />
+</section>

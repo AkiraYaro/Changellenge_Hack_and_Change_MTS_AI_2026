@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</title>
+<meta name="viewport" content="width=1920">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<!-- ========== 1. Титул и порядок проверки ========== -->
+<section class="slide over-red" id="s1"><div class="sec"><i></i><span>Hack&amp;Change 2026 · кейс МТС True Tech</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">01 / 25</div>
+  <div class="p" style="--x:1250;--y:-60;--w:760;--h:1200;background:var(--red);border-radius:96px"></div>
+  <h1 class="title" style="top:150px;font-size:72px;line-height:1.12;letter-spacing:-.04em">ИИ-консультант для<br>сайта МТС Energytool</h1>
+  <p class="p" style="--x:120;--y:350;--w:1000;font-size:26px;line-height:1.42;color:var(--g2)">Понимает задачу клиента, задаёт уточняющие вопросы, подбирает продукт и показывает ответ: инфографика, товары каталога и ссылки на нужное место страницы прямо в окне чата.</p>
+
+  <a class="p card" href="https://github.com/I14ks/Hack_and_Change_Golds_MTS_2026" style="--x:120;--y:498;--w:540;--h:124;padding:20px 28px">
+    <div class="t" style="font-size:18px">Репозиторий</div>
+    <div style="font:600 17px/1.3 var(--body);color:var(--link);margin-top:6px;white-space:nowrap">github.com/I14ks/Hack_and_Change_Golds_MTS_2026</div>
+  </a>
+  <div class="p card ink" style="--x:680;--y:498;--w:520;--h:124;padding:20px 28px">
+    <div class="t" style="font-size:18px">Демо-стенд · открыт без входа</div>
+    <a href="https://energytool.armacode.org" style="display:block;font:600 22px/1.3 var(--body);color:#fff;margin-top:4px">energytool.armacode.org</a>
+    <div class="t" style="font-size:15px;margin-top:2px">Qwen3.8-27B, как на платформе</div>
+  </div>
+
+  <div class="p hd" style="--x:120;--y:650;font-size:24px">Порядок проверки</div>
+  <ol class="p list" style="--x:120;--y:696;--w:1110;list-style:none;font-size:20px;line-height:1.3;counter-reset:s">
+    <li style="align-items:center;margin-bottom:12px"><span class="stepn" style="background:var(--red)">1</span><span>Стенд <a class="lnk" href="https://energytool.armacode.org">energytool.armacode.org</a> — ссылка на сайт, вход не нужен</span></li>
+    <li style="align-items:center;margin-bottom:12px"><span class="stepn">2</span><span>Локально: <b style="font-weight:600">docker compose up --build</b> → localhost:8000 (без ключа — заглушка прокси)</span></li>
+    <li style="align-items:center;margin-bottom:12px"><span class="stepn">3</span><span>Сценарий: вопрос → уточнение кнопками → заявка → резюме (README, «Порядок проверки»)</span></li>
+    <li style="align-items:center;margin-bottom:12px"><span class="stepn">4</span><span><a class="lnk" href="https://energytool.armacode.org/chat">/chat</a> — чат с режимом отладки: этапы и время, документы базы, карточка клиента</span></li>
+    <li style="align-items:center;margin-bottom:12px"><span class="stepn">5</span><span><a class="lnk" href="https://energytool.armacode.org/site">/site</a> — демо-сайт с виджетом; <a class="lnk" href="https://energytool.armacode.org/history">/history</a> — кабинет менеджера</span></li>
+    <li style="align-items:center"><span class="stepn">6</span><span>Шоурил · видео 1 мин · <a class="lnk" href="https://drive.google.com/file/d/1Jhib4va2379k6vG6FJQO36rd6pV_x0z2/view?usp=sharing">drive.google.com</a></span></li>
+  </ol>
+  <style>
+    .stepn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px/30px var(--body);text-align:center}
+    .list li:has(.stepn)::before{display:none}
+  </style>
+
+  <!-- Макет ответа справа -->
+  <div class="p" style="--x:1320;--y:128;font:500 30px/1.2 var(--head);letter-spacing:-.02em;color:#fff">Ответ, который видно</div>
+  <div class="p" style="--x:1500;--y:206;--w:340;--h:60;background:var(--black);border-radius:24px 6px 24px 24px;color:#fff;font:500 20px/60px var(--body);padding:0 22px">Сравни модемы для АСКУЭ</div>
+  <div class="p" style="--x:1320;--y:288;--w:520;background:#fff;border-radius:6px 32px 32px 32px;padding:26px 32px 28px;box-shadow:0 20px 60px rgba(120,0,20,.25)">
+    <div style="font:400 19px/1.35 var(--body);color:var(--ink)">Сравнила модели из каталога. Главное отличие — тип связи и цена:</div>
+    <div style="font:600 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--g3);margin:20px 0 12px">Цена по каталогу</div>
+    <div style="display:grid;grid-template-columns:84px 1fr;row-gap:10px;align-items:center;font:500 16px/1 var(--body);color:var(--g2)">
+      <span>Модель A</span><span style="height:26px;width:100%;background:var(--red);border-radius:8px"></span>
+      <span>Модель B</span><span style="height:26px;width:72%;background:var(--ink);border-radius:8px"></span>
+      <span>Модель C</span><span style="height:26px;width:48%;background:var(--g4);border-radius:8px"></span>
+    </div>
+    <div style="height:1px;background:var(--line);margin:20px 0 6px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;font:600 14px/34px var(--body);color:var(--g3);letter-spacing:.04em"><span>Модель</span><span>Связь</span><span>Раздел</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;height:30px;margin-bottom:2px"><span class="sk dk" style="width:64px"></span><span class="sk" style="width:90px"></span><span class="sk" style="width:76px"></span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;height:30px;margin-bottom:2px"><span class="sk dk" style="width:64px"></span><span class="sk" style="width:70px"></span><span class="sk" style="width:76px"></span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;height:30px"><span class="sk dk" style="width:64px"></span><span class="sk" style="width:84px"></span><span class="sk" style="width:76px"></span></div>
+    <div class="pill" style="color:var(--link);margin-top:16px;font-size:16px;padding:8px 16px;gap:8px"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="#0070E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Раздел «Виды связи» на странице</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+      <div style="background:var(--surf);border-radius:16px;padding:10px;display:flex;gap:9px;align-items:center"><span style="width:34px;height:34px;border-radius:9px;background:var(--line);flex:none"></span><span style="flex:1"><span class="sk dk" style="width:100%;height:9px;margin-bottom:6px"></span><span class="sk rd" style="width:60%;height:9px"></span></span></div>
+      <div style="background:var(--surf);border-radius:16px;padding:10px;display:flex;gap:9px;align-items:center"><span style="width:34px;height:34px;border-radius:9px;background:var(--line);flex:none"></span><span style="flex:1"><span class="sk dk" style="width:100%;height:9px;margin-bottom:6px"></span><span class="sk rd" style="width:60%;height:9px"></span></span></div>
+      <div style="background:var(--surf);border-radius:16px;padding:10px;display:flex;gap:9px;align-items:center"><span style="width:34px;height:34px;border-radius:9px;background:var(--line);flex:none"></span><span style="flex:1"><span class="sk dk" style="width:100%;height:9px;margin-bottom:6px"></span><span class="sk rd" style="width:60%;height:9px"></span></span></div>
+    </div>
+  </div>
+  <div class="p flex" style="--x:1320;--y:922;gap:10px"><span class="pill white" style="color:var(--red)">Инфографика</span><span class="pill white" style="color:var(--red)">Товары</span><span class="pill white" style="color:var(--red)">Ссылки на места</span></div>
+</section>
+
+<!-- ========== 2. Проблема и пользователь ========== -->
+<section class="slide" id="s2"><div class="sec"><i></i><span>Проблема и пользователь</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">02 / 25</div>
+  <h1 class="title">Клиент приходит с проблемой,<br>а не с названием продукта</h1>
+
+  <div class="p card red" style="--x:120;--y:340;--w:520;--h:610;padding:40px">
+    <div style="font:500 74px/1 var(--head);letter-spacing:-.05em;color:#fff">≈ 400 тыс.</div>
+    <div style="font:500 24px/1.35 var(--body);margin-top:28px">компаний малого, среднего и крупного бизнеса — потенциальные клиенты Energytool</div>
+    <div style="height:2px;background:rgba(255,255,255,.4);margin:34px 0"></div>
+    <div class="t" style="font-size:20px">Ретейл, сельское хозяйство, торговые центры, ресурсоснабжающие организации.</div>
+    <div class="t" style="font-size:20px;margin-top:26px">Чтобы выбрать решение, нужно разбираться в тарифах, ценовых категориях, пиковых часах, приборах учёта и законодательстве. Большинство посетителей сайта — не энергетики.</div>
+  </div>
+
+  <div class="p" style="--x:680;--y:340;--w:1120;display:grid;grid-template-columns:repeat(3,360px);grid-auto-rows:200px;gap:20px">
+    <div class="card"><span class="dot" style="margin-bottom:16px"></span><div class="h" style="font-size:23px">Малый и средний бизнес</div><div class="t" style="margin-top:10px">Выросли счета: сменить ценовую категорию, учесть пиковые часы, выбрать счётчик</div></div>
+    <div class="card"><span class="dot" style="margin-bottom:16px"></span><div class="h" style="font-size:23px">Энергетики предприятий</div><div class="t" style="margin-top:10px">Наладить учёт энергоресурсов и найти потери</div></div>
+    <div class="card"><span class="dot" style="margin-bottom:16px"></span><div class="h" style="font-size:23px">Правления СНТ</div><div class="t" style="margin-top:10px">Счётчики в каждом доме, удалённое отключение неплательщиков</div></div>
+    <div class="card"><span class="dot" style="margin-bottom:16px"></span><div class="h" style="font-size:23px">Сетевые организации</div><div class="t" style="margin-top:10px">Найти хищения: вмешательство в счётчики, незаконные подключения</div></div>
+    <div class="card"><span class="dot" style="margin-bottom:16px"></span><div class="h" style="font-size:23px">Менеджеры МТС</div><div class="t" style="margin-top:10px">Быстро получить точный ответ на вопрос клиента о продуктах</div></div>
+    <div class="card black"><div class="hd" style="color:var(--red);font-size:20px;margin-bottom:14px">Что ждёт МТС</div><div style="font:500 21px/1.35 var(--body)">Больше качественных заявок, с которыми менеджер сразу ведёт предметный разговор</div></div>
+  </div>
+
+  <div class="p card white flex ac" style="--x:680;--y:790;--w:1120;--h:160;padding:0 36px;gap:30px">
+    <div style="flex:1"><div class="kick" style="color:var(--g2)">Сейчас</div><div style="font:400 21px/1.35 var(--body);margin-top:10px">Форма на сайте → пресейл выясняет задачу по телефону с нуля</div></div>
+    <i class="ar rd" style="width:50px;height:32px"></i>
+    <div style="flex:1"><div class="kick" style="color:var(--red)">С консультантом</div><div style="font:500 21px/1.35 var(--body);margin-top:10px;color:var(--black)">Клиент описывает задачу своими словами → менеджер получает заявку с резюме</div></div>
+  </div>
+</section>
+
+<!-- ========== 3. Решение ========== -->
+<section class="slide" id="s3"><div class="sec"><i></i><span>Решение</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">03 / 25</div>
+  <h1 class="title">Консультант ведёт клиента<br>от проблемы до заявки</h1>
+
+  <svg class="p" style="--x:120;--y:296;--w:1680;--h:44" viewBox="0 0 1680 44">
+    <line x1="30" y1="22" x2="1650" y2="22" stroke="#E2E5EB" stroke-width="3"/>
+    <line x1="30" y1="22" x2="1010" y2="22" stroke="#1D2023" stroke-width="3"/>
+    <line x1="1010" y1="22" x2="1650" y2="22" stroke="#E2E5EB" stroke-width="3"/>
+    <g font-family="Onest" font-weight="700" font-size="16" text-anchor="middle" fill="#fff">
+      <circle cx="30" cy="22" r="15" fill="#1D2023"/><text x="30" y="28">1</text>
+      <circle cx="314" cy="22" r="15" fill="#1D2023"/><text x="314" y="28">2</text>
+      <circle cx="598" cy="22" r="15" fill="#1D2023"/><text x="598" y="28">3</text>
+      <circle cx="882" cy="22" r="17" fill="#FF0032"/><text x="882" y="28">4</text>
+      <circle cx="1166" cy="22" r="15" fill="#1D2023"/><text x="1166" y="28">5</text>
+      <circle cx="1450" cy="22" r="15" fill="#1D2023"/><text x="1450" y="28">6</text>
+    </g>
+  </svg>
+  <div class="p" style="--x:120;--y:356;--w:1680;display:grid;grid-template-columns:repeat(6,260px);gap:24px">
+    <div class="card" style="height:290px"><div class="h" style="font-size:23px">Описывает задачу</div><div class="t" style="margin-top:20px;font-size:19px">Своими словами, без терминов: «выросли счета за свет»</div></div>
+    <div class="card" style="height:290px"><div class="h" style="font-size:23px">Получает уточнение</div><div class="t" style="margin-top:20px;font-size:19px">Один вопрос о главном параметре и кнопки ответов, включая «Не знаю»</div></div>
+    <div class="card" style="height:290px"><div class="h" style="font-size:23px">Подбор продукта</div><div class="t" style="margin-top:20px;font-size:19px">Только из базы знаний Energytool, простым языком, от лица компании</div></div>
+    <div class="card red" style="height:290px;position:relative"><div class="h" style="font-size:23px">Видит ответ</div><div class="t" style="margin-top:20px;font-size:19px">Диаграмма, таблица, товары каталога, ссылка на нужное место страницы</div><span class="pill white" style="position:absolute;left:28px;bottom:26px;color:var(--red);font-size:15px;font-weight:700">killer feature</span></div>
+    <div class="card" style="height:290px"><div class="h" style="font-size:23px">Оставляет заявку</div><div class="t" style="margin-top:20px;font-size:19px">Форма в чате — когда карточка квалифицирована или спросили цену</div></div>
+    <div class="card" style="height:290px"><div class="h" style="font-size:23px">Менеджер готов</div><div class="t" style="margin-top:20px;font-size:19px">Заявка с карточкой клиента и структурированным резюме диалога</div></div>
+  </div>
+
+  <div class="p" style="--x:120;--y:690;--w:1680;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:20px">
+    <div class="card black" style="height:250px;padding:32px"><div class="big" style="color:var(--red)">0,635</div><div class="t" style="margin-top:26px;font-size:19px">лучший Score LLM-судьи на платформе; первый сабмит — 0,527</div></div>
+    <div class="card" style="height:250px;padding:32px"><div class="big">8 + 4</div><div class="t" style="margin-top:26px;font-size:19px">видов блоков и действий на странице — закрытый проверяемый набор</div></div>
+    <div class="card" style="height:250px;padding:32px"><div class="big">31 / 23</div><div class="t" style="margin-top:26px;font-size:19px">страница демо-витрины и товара каталога, по которым ходит консультант</div></div>
+    <div class="card" style="height:250px;padding:32px"><div class="big">28</div><div class="t" style="margin-top:26px;font-size:19px">технических метрик RAG на локальном стенде и в режиме отладки</div></div>
+  </div>
+</section>
+
+<!-- ========== 4. Что сказали пользователи ========== -->
+<section class="slide" id="s4"><div class="sec"><i></i><span>Опрос пользователей</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">04 / 25</div>
+  <h1 class="title">Опрос: сравнение — диаграммой,<br>подбор — 2–3 варианта с ценами</h1>
+
+  <div class="p card white" style="--x:120;--y:310;--w:1100;--h:630;padding:0;border-radius:32px">
+    <div class="sv-grid"><div class="sv-q"><div class="sv-h">Что мешает выбрать на сайте</div><div class="sv-r top"><span class="sv-l">Обычно трудностей нет</span><span class="sv-b"><i style="width:50%"></i></span><b class="sv-v">5</b></div><div class="sv-r"><span class="sv-l">Сложно сравнить варианты</span><span class="sv-b"><i style="width:20%"></i></span><b class="sv-v">2</b></div><div class="sv-r"><span class="sv-l">Сложно найти информацию</span><span class="sv-b"><i style="width:20%"></i></span><b class="sv-v">2</b></div><div class="sv-r"><span class="sv-l">Непонятные термины</span><span class="sv-b"><i style="width:10%"></i></span><b class="sv-v">1</b></div></div><div class="sv-q"><div class="sv-h">Как удобнее сравнивать</div><div class="sv-r top"><span class="sv-l">Диаграмма или инфографика</span><span class="sv-b"><i style="width:50%"></i></span><b class="sv-v">5</b></div><div class="sv-r"><span class="sv-l">Таблица сравнения</span><span class="sv-b"><i style="width:20%"></i></span><b class="sv-v">2</b></div><div class="sv-r"><span class="sv-l">Обсудить с менеджером</span><span class="sv-b"><i style="width:20%"></i></span><b class="sv-v">2</b></div><div class="sv-r"><span class="sv-l">Текстовое объяснение</span><span class="sv-b"><i style="width:10%"></i></span><b class="sv-v">1</b></div></div><div class="sv-q"><div class="sv-h">Помощь с навигацией</div><div class="sv-r top"><span class="sv-l">Шаги с подсказками</span><span class="sv-b"><i style="width:30%"></i></span><b class="sv-v">3</b></div><div class="sv-r top"><span class="sv-l">Информация в чате</span><span class="sv-b"><i style="width:30%"></i></span><b class="sv-v">3</b></div><div class="sv-r"><span class="sv-l">Ссылка на нужный раздел</span><span class="sv-b"><i style="width:20%"></i></span><b class="sv-v">2</b></div><div class="sv-r"><span class="sv-l">Искать самостоятельно</span><span class="sv-b"><i style="width:20%"></i></span><b class="sv-v">2</b></div></div><div class="sv-q"><div class="sv-h">Как объяснять сложное</div><div class="sv-r top"><span class="sv-l">Профессиональным языком</span><span class="sv-b"><i style="width:30%"></i></span><b class="sv-v">3</b></div><div class="sv-r top"><span class="sv-l">Простыми словами</span><span class="sv-b"><i style="width:30%"></i></span><b class="sv-v">3</b></div><div class="sv-r top"><span class="sv-l">Термины, но с объяснением</span><span class="sv-b"><i style="width:30%"></i></span><b class="sv-v">3</b></div><div class="sv-r"><span class="sv-l">Подстраиваться под уровень</span><span class="sv-b"><i style="width:10%"></i></span><b class="sv-v">1</b></div></div><div class="sv-q"><div class="sv-h">Когда предлагать товары</div><div class="sv-r top"><span class="sv-l">Когда подходят под задачу</span><span class="sv-b"><i style="width:50%"></i></span><b class="sv-v">5</b></div><div class="sv-r"><span class="sv-l">Только по прямой просьбе</span><span class="sv-b"><i style="width:30%"></i></span><b class="sv-v">3</b></div><div class="sv-r"><span class="sv-l">Предпочитаю выбирать сам</span><span class="sv-b"><i style="width:10%"></i></span><b class="sv-v">1</b></div><div class="sv-r"><span class="sv-l">После уточнения бюджета</span><span class="sv-b"><i style="width:10%"></i></span><b class="sv-v">1</b></div></div><div class="sv-q"><div class="sv-h">Какой результат подбора удобнее</div><div class="sv-r top"><span class="sv-l">2–3 варианта с ценами</span><span class="sv-b"><i style="width:50%"></i></span><b class="sv-v">5</b></div><div class="sv-r"><span class="sv-l">Один вариант с объяснением</span><span class="sv-b"><i style="width:20%"></i></span><b class="sv-v">2</b></div><div class="sv-r"><span class="sv-l">Подбор не нужен</span><span class="sv-b"><i style="width:20%"></i></span><b class="sv-v">2</b></div><div class="sv-r"><span class="sv-l">Контакт менеджера</span><span class="sv-b"><i style="width:10%"></i></span><b class="sv-v">1</b></div></div></div>
+  </div>
+  <div class="p" style="--x:120;--y:958;--w:1100;font:400 16px/1.3 var(--body);color:var(--g3)">Опрос пользователей, n = 10, 15–16.11.2026. Число ответов из 10; красным — самый частый ответ</div>
+
+  <div class="p card black" style="--x:1260;--y:310;--w:540;--h:630;padding:34px 36px">
+    <div class="hd" style="font-size:26px;line-height:1.2">Что это значит<br>для консультанта</div>
+    <div class="sv-m"><span class="sv-n">5 из 10</span><div><div class="h">Диаграмма цен и таблица в чате</div><div class="t">За инфографику 5, за таблицу 2</div></div></div>
+    <div class="sv-m"><span class="sv-n">5 из 10</span><div><div class="h">2–3 товара каталога с ценами</div><div class="t">Карточки прямо в ответе</div></div></div>
+    <div class="sv-m"><span class="sv-n">5 + 3</span><div><div class="h">Товары — когда подходят под задачу</div><div class="t">Заявка не навязчиво; 3 из 10 хотят «по просьбе»</div></div></div>
+    <div class="sv-m"><span class="sv-n">3 + 3 + 2</span><div><div class="h">Ссылки на места, гид, действия на странице</div><div class="t">Помощь с навигацией нужна 8 из 10</div></div></div>
+    <div class="sv-m"><span class="sv-n">3 из 10</span><div><div class="h">Блок «пояснение термина»</div><div class="t">Термины, но с объяснением</div></div></div>
+  </div>
+  <style>
+    .sv-grid{position:absolute;inset:34px 40px 0 40px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);column-gap:44px}
+    .sv-h{font:600 20px/1.2 var(--body);color:var(--ink);margin-bottom:10px}
+    .sv-r{display:grid;grid-template-columns:232px 1fr 26px;align-items:center;height:32px;gap:12px}
+    .sv-l{font:400 15px/1.15 var(--body);color:var(--g2)}
+    .sv-b{height:12px;border-radius:6px;background:var(--surf);position:relative}
+    .sv-b i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--g4)}
+    .sv-r.top .sv-b i{background:var(--red)}
+    .sv-r.top .sv-l{color:var(--ink);font-weight:500}
+    .sv-v{font:600 17px/1 var(--body);color:var(--g2);text-align:right}
+    .sv-r.top .sv-v{color:var(--red)}
+    .sv-m{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;padding:19px 0;border-top:1px solid var(--ink)}
+    .hd + .sv-m{margin-top:22px}
+    .sv-n{font:500 25px/1.1 var(--head);letter-spacing:-.03em;color:var(--red)}
+    .sv-m .h{font-size:18px}
+    .sv-m .t{font-size:15px;margin-top:4px}
+  </style>
+</section>
+
+<!-- ========== 5. Killer feature ========== -->
+<section class="slide dark" id="s5"><div class="sec"><i></i><span>Killer feature</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">05 / 25</div>
+  <h1 class="title">Ответ, который<br>можно увидеть</h1>
+  <p class="p" style="--x:120;--y:326;--w:620;font-size:22px;line-height:1.45;color:var(--g3)">Чат с RAG сделает каждая команда. Наш консультант показывает: прямо в окне ответа и на самой странице сайта.</p>
+
+  <div class="p" style="--x:120;--y:470;--w:620;display:flex;flex-direction:column;gap:34px">
+    <div class="flex" style="gap:26px"><div style="font:500 36px/1 var(--head);color:var(--red);flex:none;width:70px">01</div><div><div style="font:600 26px/1.2 var(--body);color:#fff">Инфографика</div><div class="t" style="margin-top:8px;font-size:19px">Диаграмма цен, таблица характеристик, шкала, чек-лист «что подготовить», пояснение термина</div></div></div>
+    <div class="flex" style="gap:26px"><div style="font:500 36px/1 var(--head);color:var(--red);flex:none;width:70px">02</div><div><div style="font:600 26px/1.2 var(--body);color:#fff">Ссылки на места страниц</div><div class="t" style="margin-top:8px;font-size:19px">Открывает страницу, прокручивает к разделу, подсвечивает фразу. Кнопка «Вернуться»</div></div></div>
+    <div class="flex" style="gap:26px"><div style="font:500 36px/1 var(--head);color:var(--red);flex:none;width:70px">03</div><div><div style="font:600 26px/1.2 var(--body);color:#fff">Товары каталога</div><div class="t" style="margin-top:8px;font-size:19px">Карточки прямо в чате, фильтр магазина, подсветка карточки на витрине</div></div></div>
+  </div>
+
+  <div class="shotoffset" style="left:850px;top:126px;width:960px;height:830px"></div><div class="shot has-img dark" data-slot="04-killer-feature" style="--x:820;--y:150;--w:960;--h:830"><div class="shot-bar"><i></i><i></i><i></i><b></b></div><div class="shot-body"><img src="../shots/04-killer-feature.png" alt="Окно консультанта в расширенном режиме: ответ с диаграммой цен, таблицей сравнения и карточками товаров"></div></div>
+</section>
+
+<!-- ========== 6. Инфографика в ответе ========== -->
+<section class="slide" id="s6"><div class="sec"><i></i><span>Killer feature · инфографика</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">06 / 25</div>
+  <h1 class="title">Сравнение — диаграммой<br>и таблицей, а не абзацем</h1>
+
+  <div class="p" style="--x:120;--y:340;--w:880;display:grid;grid-template-columns:430px 430px;grid-auto-rows:180px;gap:20px">
+    <div class="card flex" style="gap:22px;padding:28px 26px">
+      <svg width="64" height="100" viewBox="0 0 64 100" style="flex:none"><rect x="2" y="42" width="16" height="44" rx="4" fill="#1D2023"/><rect x="24" y="18" width="16" height="68" rx="4" fill="#FF0032"/><rect x="46" y="58" width="16" height="28" rx="4" fill="#1D2023"/><rect x="0" y="90" width="64" height="2" fill="#BBC1C7"/></svg>
+      <div><div class="h">Диаграмма</div><div class="t" style="margin-top:8px">Цены каталога для 2–6 товаров, одного вида: разовые или ежемесячные</div></div>
+    </div>
+    <div class="card flex" style="gap:22px;padding:28px 26px">
+      <svg width="64" height="100" viewBox="0 0 64 100" style="flex:none"><g><rect x="0" y="22" width="28" height="10" rx="5" fill="#1D2023"/><rect x="34" y="22" width="30" height="10" rx="5" fill="#FF0032"/><rect x="0" y="44" width="28" height="10" rx="5" fill="#BBC1C7"/><rect x="34" y="44" width="30" height="10" rx="5" fill="#BBC1C7"/><rect x="0" y="66" width="28" height="10" rx="5" fill="#BBC1C7"/><rect x="34" y="66" width="30" height="10" rx="5" fill="#BBC1C7"/></g></svg>
+      <div><div class="h">Таблица</div><div class="t" style="margin-top:8px">Цена, раздел и тип связи для 2–4 товаров рядом</div></div>
+    </div>
+    <div class="card flex" style="gap:22px;padding:28px 26px">
+      <svg width="64" height="100" viewBox="0 0 64 100" style="flex:none"><rect x="0" y="40" width="64" height="16" rx="8" fill="#E2E5EB" style="fill:#fff"/><rect x="0" y="40" width="64" height="16" rx="8" fill="#fff"/><rect x="0" y="40" width="42" height="16" rx="8" fill="#FF0032"/></svg>
+      <div><div class="h">Шкала</div><div class="t" style="margin-top:8px">Одна величина наглядно; число обязано быть подтверждено</div></div>
+    </div>
+    <div class="card flex" style="gap:22px;padding:28px 26px">
+      <svg width="64" height="100" viewBox="0 0 64 100" style="flex:none"><g><rect x="0" y="22" width="14" height="14" rx="4" fill="#FF0032"/><rect x="22" y="26" width="42" height="6" rx="3" fill="#BBC1C7"/><rect x="0" y="46" width="14" height="14" rx="4" fill="#FF0032"/><rect x="22" y="50" width="42" height="6" rx="3" fill="#BBC1C7"/><rect x="0" y="70" width="14" height="14" rx="4" fill="#BBC1C7"/><rect x="22" y="74" width="42" height="6" rx="3" fill="#BBC1C7"/></g></svg>
+      <div><div class="h">Чек-лист</div><div class="t" style="margin-top:8px">Что подготовить для расчёта или разговора с менеджером</div></div>
+    </div>
+    <div class="card flex" style="gap:22px;padding:28px 26px">
+      <div style="flex:none;width:64px;font:500 32px/100px var(--head);color:var(--red);letter-spacing:-.03em">Аа</div>
+      <div><div class="h">Термин</div><div class="t" style="margin-top:8px">ОРЭМ, АСКУЭ, ценовая категория — простыми словами</div></div>
+    </div>
+    <div class="card black" style="padding:28px"><div class="hd" style="color:var(--red);font-size:20px">+ товары и ссылки</div><div class="t" style="margin-top:16px">Всего 8 видов блоков. Неизвестный вид или данные вне схемы сервис отбрасывает</div></div>
+  </div>
+
+  <div class="p h" style="--x:1060;--y:300">Срабатывает без уточняющего вопроса на слова</div>
+  <div class="p flex" style="--x:1060;--y:344;--w:740;gap:8px;font-size:16px">
+    <span class="pill tint" style="font-size:16px;padding:8px 14px">сравни</span><span class="pill tint" style="font-size:16px;padding:8px 14px">чем отличается</span><span class="pill tint" style="font-size:16px;padding:8px 14px">что лучше</span><span class="pill tint" style="font-size:16px;padding:8px 14px">разница</span><span class="pill tint" style="font-size:16px;padding:8px 14px">дешевле</span><span class="pill tint" style="font-size:16px;padding:8px 14px">дороже</span>
+  </div>
+  <div class="shot has-img" data-slot="05-compare-chart" style="--x:1060;--y:416;--w:740;--h:534"><div class="shot-bar"><i></i><i></i><i></i><b></b></div><div class="shot-body"><img src="../shots/05-compare-chart.png" alt="Ответ на «Сравни iRZ ATM21 и Антей»: диаграмма цен и таблица характеристик под ответом (проверено на стенде с моделью)"></div></div>
+</section>
+
+<!-- ========== 7. Ссылки на места страниц ========== -->
+<section class="slide" id="s7"><div class="sec"><i></i><span>Killer feature · ссылки на места</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">07 / 25</div>
+  <h1 class="title">Ссылка ведёт не на страницу,<br>а на нужное место</h1>
+
+  <div class="p flex ac" style="--x:120;--y:340;--w:1680;justify-content:space-between">
+    <div class="card" style="width:300px;height:150px;padding:24px"><div class="flex ac" style="gap:12px"><span class="num">1</span><span class="h">Блок «Ссылки»</span></div><div class="t" style="margin-top:12px">До 4 ссылок: страница и одно место на ней</div></div>
+    <i class="ar rd"></i>
+    <div class="card" style="width:300px;height:150px;padding:24px"><div class="flex ac" style="gap:12px"><span class="num">2</span><span class="h">Переход</span></div><div class="t" style="margin-top:12px">Открывает страницу, диалог не теряется</div></div>
+    <i class="ar rd"></i>
+    <div class="card" style="width:300px;height:150px;padding:24px"><div class="flex ac" style="gap:12px"><span class="num">3</span><span class="h">Прокрутка</span></div><div class="t" style="margin-top:12px">К элементу, дословной фразе или разделу h2/h3</div></div>
+    <i class="ar rd"></i>
+    <div class="card" style="width:300px;height:150px;padding:24px"><div class="flex ac" style="gap:12px"><span class="num">4</span><span class="h">Подсветка</span></div><div class="t" style="margin-top:12px">Обводка и подпись, без затемнения страницы</div></div>
+    <i class="ar rd"></i>
+    <div class="card red" style="width:300px;height:150px;padding:24px"><div class="flex ac" style="gap:12px"><span class="num">5</span><span class="h">«Вернуться»</span></div><div class="t" style="margin-top:12px">Прежняя страница и позиция прокрутки</div></div>
+  </div>
+
+  <div class="p" style="--x:120;--y:540;--w:810;display:grid;grid-template-columns:240px 1fr;column-gap:24px;grid-auto-rows:82px">
+    <div class="h flex" style="gap:16px;font-size:20px"><span class="dot" style="margin-top:8px"></span><span>Фраза-источник</span></div><div class="t">Сервис без модели находит на странице предложение, на которое опирается ответ, и выделяет его</div>
+    <div class="h flex" style="gap:16px;font-size:20px"><span class="dot" style="margin-top:8px"></span><span>Подсветка элемента</span></div><div class="t">«Где фильтры?» — фильтры обведены; если они на другой странице, сначала предложит переход</div>
+    <div class="h flex" style="gap:16px;font-size:20px"><span class="dot" style="margin-top:8px"></span><span>Гид по странице</span></div><div class="t">«Проведи меня по странице» — пошаговый тур: «Дальше», «Назад», Esc</div>
+    <div class="h flex" style="gap:16px;font-size:20px"><span class="dot" style="margin-top:8px"></span><span>Только с согласия</span></div><div class="t">Переход сам — только по прямой просьбе; иначе кнопка «Открыть страницу»</div>
+    <div class="h flex" style="gap:16px;font-size:20px"><span class="dot" style="margin-top:8px"></span><span>Выключатель</span></div><div class="t">«Действия на странице» выкл. — консультант только отвечает, но страницу знает</div>
+  </div>
+  <div class="shot has-img" data-slot="06-page-link" style="--x:960;--y:540;--w:840;--h:410"><div class="shot-bar"><i></i><i></i><i></i><b></b></div><div class="shot-body"><img src="../shots/06-page-link.png" alt="Переход по ответу: открыт магазин, фильтры подсвечены с подписью, в окне консультанта — кнопка «Вернуться»"></div></div>
+</section>
+
+<!-- ========== 8. Товары каталога ========== -->
+<section class="slide" id="s8"><div class="sec"><i></i><span>Killer feature · товары</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">08 / 25</div>
+  <h1 class="title">Товары каталога —<br>прямо в диалоге</h1>
+
+  <div class="p" style="--x:120;--y:312;font:600 18px/1.2 var(--body);color:var(--g2)">Клиент пишет</div>
+  <div class="p" style="--x:566;--y:312;font:600 18px/1.2 var(--body);color:var(--g2)">Консультант показывает</div>
+  <div class="p" style="--x:120;--y:352;--w:880;display:grid;grid-template-columns:400px 40px 1fr;column-gap:22px;grid-auto-rows:76px;row-gap:20px;align-items:center">
+    <div class="card" style="height:76px;padding:0 22px;display:flex;align-items:center;border-radius:20px"><span style="font:500 19px/1.25 var(--body);color:var(--black)">«Какие есть модемы?»</span></div><i class="ar rd" style="width:30px"></i><div style="font:400 19px/1.35 var(--body)">Карточки категории под ответом и фильтр в магазине</div>
+    <div class="card" style="height:76px;padding:0 22px;display:flex;align-items:center;border-radius:20px"><span style="font:500 19px/1.25 var(--body);color:var(--black)">Назван один товар</span></div><i class="ar rd" style="width:30px"></i><div style="font:400 19px/1.35 var(--body)">Карточка в чате; в магазине — подсветка его карточки</div>
+    <div class="card" style="height:76px;padding:0 22px;display:flex;align-items:center;border-radius:20px"><span style="font:500 19px/1.25 var(--body);color:var(--black)">«Сравни …», «что дешевле»</span></div><i class="ar rd" style="width:30px"></i><div style="font:400 19px/1.35 var(--body)">Диаграмма цен и таблица для 2–6 товаров</div>
+    <div class="card" style="height:76px;padding:0 22px;display:flex;align-items:center;border-radius:20px"><span style="font:500 19px/1.25 var(--body);color:var(--black)">«Открой …» с названием</span></div><i class="ar rd" style="width:30px"></i><div style="font:400 19px/1.35 var(--body)">Переход на страницу товара с кнопкой «Вернуться»</div>
+    <div class="card" style="height:76px;padding:0 22px;display:flex;align-items:center;border-radius:20px"><span style="font:500 19px/1.25 var(--body);color:var(--black)">«Покажи все», «верни как было»</span></div><i class="ar rd" style="width:30px"></i><div style="font:400 19px/1.35 var(--body)">Фильтр снимается, каталог целиком</div>
+  </div>
+  <div class="p card black flex ac" style="--x:120;--y:870;--w:880;--h:80;padding:0 28px;border-radius:20px"><span class="t" style="font-size:18px;color:#fff">Правила срабатывают без модели — мгновенно. Цены берутся из каталога витрины, картинки — только по ключу товара.</span></div>
+
+  <div class="shot has-img" data-slot="07-mini-chat-cards" style="--x:1060;--y:300;--w:740;--h:310"><div class="shot-bar"><i></i><i></i><i></i><b></b></div><div class="shot-body"><img src="../shots/07-mini-chat-cards.png" alt="Мини-чат на витрине: карточка товара под ответом, на странице — подсказка «Консультант показывает» у той же позиции"></div></div>
+  <div class="shot has-img" data-slot="07-shop-filter" style="--x:1060;--y:640;--w:740;--h:310"><div class="shot-bar"><i></i><i></i><i></i><b></b></div><div class="shot-body"><img src="../shots/07-shop-filter.png" alt="Магазин /site/shop: сетка отфильтрована по ответу, карточка товара подсвечена"></div></div>
+</section>
+
+<!-- ========== 9. Интерфейс на устройствах ========== -->
+<section class="slide" id="s9"><div class="sec"><i></i><span>Интерфейс на устройствах</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">09 / 25</div>
+  <h1 class="title">Один консультант на любом экране:<br>от телефона до монитора</h1>
+
+  <div class="p" style="--x:120;--y:356;--w:540;display:flex;flex-direction:column;gap:38px">
+    <div class="flex" style="gap:24px"><div style="font:500 36px/1 var(--head);color:var(--red);flex:none;width:70px">01</div><div><div style="font:600 26px/1.2 var(--body);color:var(--black)">Телефон, от 360 px</div><div class="t" style="margin-top:8px;font-size:19px">Окно консультанта открывается на весь экран, блоки встают в один столбец, зоны нажатия от 44 px</div></div></div>
+    <div class="flex" style="gap:24px"><div style="font:500 36px/1 var(--head);color:var(--red);flex:none;width:70px">02</div><div><div style="font:600 26px/1.2 var(--body);color:var(--black)">Планшет</div><div class="t" style="margin-top:8px;font-size:19px">Витрина перестраивается под ширину: шапка, сетка товаров, фильтры магазина</div></div></div>
+    <div class="flex" style="gap:24px"><div style="font:500 36px/1 var(--head);color:var(--red);flex:none;width:70px">03</div><div><div style="font:600 26px/1.2 var(--body);color:var(--black)">Компьютер</div><div class="t" style="margin-top:8px;font-size:19px">Окно стоит сбоку от страницы: ответ с товарами и диаграммой, а магазин показывает только названные позиции</div></div></div>
+  </div>
+  <div class="p flex wrap" style="--x:120;--y:872;--w:540;gap:10px"><span class="pill tint">Светлая и тёмная тема</span><span class="pill">Без отдельного приложения</span></div>
+
+  <div class="p stage" style="--x:720;--y:290;--w:1080;--h:680">
+    <div class="dev desktop" data-slot="08-device-desktop" style="left:36px;top:44px;z-index:1"><div class="scr"><img src="../shots/08-device-desktop.png" alt="Витрина на компьютере: окно консультанта сбоку, фильтр магазина по ответу"></div><i class="foot-base"></i></div>
+    <div class="dev tablet" data-slot="08-device-tablet" style="left:530px;top:230px;z-index:2"><div class="scr"><img src="../shots/08-device-tablet.png" alt="Витрина на планшете"></div></div>
+    <div class="dev phone" data-slot="08-device-phone" style="left:838px;top:262px;z-index:3"><div class="scr"><img src="../shots/08-device-phone.png" alt="Окно консультанта на телефоне"></div></div>
+    <div class="note">Кадры сняты на демо-витрине; текст ответа — заглушка модели</div>
+  </div>
+</section>
+
+<!-- ========== 10. Закрытый набор блоков ========== -->
+<section class="slide" id="s10"><div class="sec"><i></i><span>Как это устроено</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">10 / 25</div>
+  <h1 class="title">Модель не рисует интерфейс —<br>она выбирает из закрытого набора</h1>
+
+  <div class="p flex ac" style="--x:120;--y:340;--w:1680;justify-content:space-between">
+    <div class="card" style="width:300px;height:290px"><div class="num">01</div><div class="h" style="margin-top:20px">Реплика и ответ</div><div class="t" style="margin-top:14px">Ответ уже ушёл клиенту потоком; блоки приходят следом</div></div>
+    <i class="ar rd"></i>
+    <div class="card" style="width:300px;height:290px"><div class="num">02</div><div class="h" style="margin-top:20px">Уровень 1: правила</div><div class="t" style="margin-top:14px">Без модели, всегда: товары, сравнение, переходы, гид, подсветка</div></div>
+    <i class="ar rd"></i>
+    <div class="card" style="width:300px;height:290px"><div class="num">03</div><div class="h" style="margin-top:20px">Уровень 2: оформитель</div><div class="t" style="margin-top:14px">Модель выбирает блоки и отдаёт JSON по схеме</div></div>
+    <i class="ar rd"></i>
+    <div class="card red" style="width:300px;height:290px"><div class="num">04</div><div class="h" style="margin-top:20px">Проверка сервером</div><div class="t" style="margin-top:14px">Вид блока, длины, число элементов, диапазоны, пути, метки, подтверждённые числа</div></div>
+    <i class="ar rd"></i>
+    <div class="card black" style="width:300px;height:290px"><div class="num">05</div><div class="h" style="margin-top:20px">Витрина</div><div class="t" style="margin-top:14px">Рисует только заготовленные компоненты, текст — как текст</div></div>
+  </div>
+
+  <div class="p" style="--x:120;--y:680;--w:1680;display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+    <div class="card white" style="height:270px;padding:32px"><div class="big" style="font-size:56px">≤ 3</div><div class="t" style="margin-top:28px;font-size:19px">содержательных блока на ответ и не больше одного действия каждого вида</div></div>
+    <div class="card white" style="height:270px;padding:32px"><div class="big" style="font-size:56px">100%</div><div class="t" style="margin-top:28px;font-size:19px">чисел в диаграмме и шкале — из ответа, найденных фрагментов или цен каталога</div></div>
+    <div class="card white" style="height:270px;padding:32px"><div class="big" style="font-size:56px">0</div><div class="t" style="margin-top:28px;font-size:19px">внешних адресов: ссылки и переходы только на известные страницы витрины</div></div>
+    <div class="card black" style="height:270px;padding:32px"><div class="big" style="font-size:56px;color:var(--red)">Сбой?</div><div class="t" style="margin-top:28px;font-size:19px">Оформитель упал или вернул мусор — клиент получает обычный текстовый ответ</div></div>
+  </div>
+</section>
+
+<!-- ========== 11. Сценарий консультации ========== -->
+<section class="slide" id="s11"><div class="sec"><i></i><span>Сценарий консультации</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">11 / 25</div>
+  <h1 class="title">От вопроса — к заявке<br>с готовой сводкой</h1>
+
+  <div class="p card" style="--x:120;--y:320;--w:860;--h:640;padding:26px 32px;border-radius:32px;display:flex;flex-direction:column;gap:12px">
+    <div class="flex ac" style="gap:14px;margin-bottom:6px">
+      <span style="width:44px;height:44px;border-radius:50%;background:var(--red);flex:none;position:relative"><svg width="44" height="44" viewBox="0 0 44 44" style="position:absolute;inset:0"><path d="M12 14h20a3 3 0 013 3v9a3 3 0 01-3 3H22l-6 5v-5h-4a3 3 0 01-3-3v-9a3 3 0 013-3z" fill="#fff"/></svg></span>
+      <span><span class="h" style="display:block;font-size:20px">Консультант Energytool</span><span class="t" style="font-size:15px">отвечает по базе знаний сайта</span></span>
+    </div>
+    <div class="bub me">Как купить электроэнергию на оптовом рынке?</div>
+    <div class="bub bot" style="max-width:700px">Выйти на ОРЭМ можно самостоятельно или через сбытовую компанию — от этого зависят требования и сроки. Какая у вас мощность?</div>
+    <div class="flex wrap" style="gap:10px"><span class="chip">До 670 кВт</span><span class="chip">670–750 кВт</span><span class="chip">750 кВт – 20 МВт</span><span class="chip">От 20 МВт</span><span class="chip">Не знаю</span></div>
+    <div class="bub me">Завод в Татарстане, около 700 кВт</div>
+    <div class="bub bot" style="max-width:700px">Подойдёт работа через сбытовую компанию. Передать вопрос менеджеру, чтобы он рассчитал экономию для вашего объекта?</div>
+    <div class="flex wrap" style="gap:10px"><span class="chip hot">Оставить заявку</span><span class="chip">Позже</span></div>
+    <div class="t" style="font-size:16px;margin-top:auto">Кнопки-варианты — из уточняющего вопроса: клиенту не нужно печатать</div>
+  </div>
+
+  <div class="p" style="--x:1020;--y:320;--w:780;display:grid;grid-template-columns:370px 30px 380px;align-items:center">
+    <div class="card white" style="height:300px;padding:24px 24px">
+      <div class="h" style="font-size:22px">Форма заявки</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">
+        <div style="background:var(--surf);border-radius:12px;height:44px;padding:0 16px;font:400 17px/44px var(--body);color:var(--g3)">ФИО</div>
+        <div style="background:var(--surf);border-radius:12px;height:44px;padding:0 16px;font:400 17px/44px var(--body);color:var(--g3)">Телефон</div>
+        <div style="background:var(--surf);border-radius:12px;height:44px;padding:0 16px;font:400 17px/44px var(--body);color:var(--g3)">Компания</div>
+        <div style="background:var(--red);border-radius:100px;height:42px;font:600 18px/42px var(--body);color:#fff;text-align:center">Отправить</div>
+      </div>
+    </div>
+    <i class="ar rd" style="width:26px;height:18px;margin:0 2px"></i>
+    <div class="card black" style="height:300px;padding:24px">
+      <div class="h" style="font-size:22px">Сводка менеджеру</div>
+      <ul class="list" style="margin-top:16px;font:400 17px/1.2 var(--body);color:#D0D4D9;display:flex;flex-direction:column;gap:11px">
+        <li>Клиент и объект</li><li>Задача</li><li>Параметры</li><li>Товары и почему</li><li>Что уже объяснили</li><li>Открытые вопросы</li><li>Следующий шаг</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="p" style="--x:1020;--y:650;--w:780;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card" style="height:145px;padding:22px 24px;border-radius:24px"><div class="flex" style="gap:12px"><span class="dot" style="margin-top:7px"></span><div class="h" style="font-size:20px">Уточняет, если неясно</div></div><div class="t" style="font-size:16px;margin-top:10px">Один короткий вопрос с вариантами; понятный вопрос — сразу ответ</div></div>
+    <div class="card" style="height:145px;padding:22px 24px;border-radius:24px"><div class="flex" style="gap:12px"><span class="dot" style="margin-top:7px"></span><div class="h" style="font-size:20px">Честное «не знаю»</div></div><div class="t" style="font-size:16px;margin-top:10px">Нет в базе — не выдумывает, зовёт специалиста; вопрос — в журнал пробелов</div></div>
+    <div class="card" style="height:145px;padding:22px 24px;border-radius:24px"><div class="flex" style="gap:12px"><span class="dot" style="margin-top:7px"></span><div class="h" style="font-size:20px">Частному лицу — без заявки</div></div><div class="t" style="font-size:16px;margin-top:10px">И после отказа; повторно не раньше чем через 3 реплики</div></div>
+    <div class="card" style="height:145px;padding:22px 24px;border-radius:24px"><div class="flex" style="gap:12px"><span class="dot" style="margin-top:7px"></span><div class="h" style="font-size:20px">«Новый диалог»</div></div><div class="t" style="font-size:16px;margin-top:10px">Сбрасывает контекст и карточку; история остаётся у менеджера</div></div>
+  </div>
+</section>
+
+<!-- ========== 12. Карточка клиента и политика ========== -->
+<section class="slide" id="s12"><div class="sec"><i></i><span>Карточка клиента и заявка</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">12 / 25</div>
+  <h1 class="title">Карточку собирает разговор,<br>заявку предлагает код</h1>
+
+  <div class="p card" style="--x:120;--y:320;--w:820;--h:640;padding:32px 36px;border-radius:32px">
+    <div class="flex ac jb"><span class="hd" style="font-size:26px">Карточка клиента</span><span class="pill white" style="color:var(--g2);font-size:15px;padding:7px 16px">видна менеджеру</span></div>
+    <div style="margin-top:18px;font:400 18px/1.2 var(--body)">
+      <div class="crow"><span>Сегмент</span><b>юрлицо · производство</b></div>
+      <div class="crow"><span>Объект</span><b>завод</b></div>
+      <div class="crow"><span>Регион</span><b>Татарстан</b></div>
+      <div class="crow"><span>Мощность</span><b>≈ 700 кВт</b></div>
+      <div class="crow"><span>Ценовая категория</span><em>— откроется в вопросе менеджеру</em></div>
+      <div class="crow"><span>Потребление</span><em>— откроется в вопросе менеджеру</em></div>
+      <div class="crow"><span>Приборы учёта</span><em>— откроется в вопросе менеджеру</em></div>
+      <div class="crow"><span>Задача</span><b>покупка на оптовом рынке</b></div>
+      <div class="crow"><span>Товар / услуга</span><b>работа через сбытовую компанию</b></div>
+    </div>
+    <div class="flex" style="gap:14px;margin-top:20px;background:#fff;border-radius:18px;padding:14px 20px;align-items:flex-start"><span class="dot" style="margin-top:8px"></span><span style="font:400 16px/1.35 var(--body)">Правила заполняют поля сразу по репликам; после ответа (done) модель уточняет карточку — до 15 с</span></div>
+  </div>
+  <style>
+    .crow{display:flex;height:48px;align-items:center;border-bottom:1px solid var(--line)}
+    .crow:last-child{border-bottom:0}
+    .crow span{width:260px;color:var(--g2);flex:none}
+    .crow b{font-weight:600;color:var(--black)} .crow em{font-style:normal;color:var(--g3)}
+    .prow{display:flex;align-items:center;gap:18px;height:56px;border-radius:16px;padding:0 20px;font:400 18px/1.2 var(--body)}
+    .prow:nth-child(odd){background:var(--surf)} .prow:nth-child(even){background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+    .prow .n{font:500 22px/1 var(--head);color:var(--red);width:26px;flex:none}
+    .prow .c{flex:none;width:136px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);border-radius:100px;font:600 14px/1 var(--body);color:var(--g2);padding:8px 0;text-align:center}
+    .prow:nth-child(even) .c{background:var(--surf);box-shadow:none}
+    .prow .d{flex:1}
+    .prow .o{flex:none;padding:8px 16px;border-radius:100px;font:600 15px/1 var(--body);color:#fff;background:var(--red)}
+    .prow .o.no{background:var(--line);color:var(--g2)} .prow .o.go{background:var(--black)}
+  </style>
+
+  <div class="p" style="--x:1000;--y:312;font:600 18px/1.2 var(--body);color:var(--g2)">Правила идут по порядку, срабатывает первое</div>
+  <div class="p" style="--x:1000;--y:356;--w:800;display:flex;flex-direction:column;gap:10px">
+    <div class="prow"><span class="n">1</span><span class="c">decline</span><span class="d">Клиент отказался</span><span class="o no">не предлагать</span></div>
+    <div class="prow"><span class="n">2</span><span class="c">request</span><span class="d">Сам просит связаться</span><span class="o go">форма сразу</span></div>
+    <div class="prow"><span class="n">3</span><span class="c">private</span><span class="d">Частное лицо</span><span class="o no">не предлагать</span></div>
+    <div class="prow"><span class="n">4</span><span class="c">cooldown 3</span><span class="d">Предлагали меньше 3 реплик назад</span><span class="o no">подождать</span></div>
+    <div class="prow"><span class="n">5</span><span class="c">no_answer</span><span class="d">Ответа нет в базе знаний</span><span class="o">специалист</span></div>
+    <div class="prow"><span class="n">6</span><span class="c">pricing</span><span class="d">Вопрос о цене или расчёте</span><span class="o">предложить</span></div>
+    <div class="prow"><span class="n">7</span><span class="c">qualified</span><span class="d">Товар + 2 и более параметра объекта</span><span class="o">предложить</span></div>
+  </div>
+  <div class="p card red" style="--x:1000;--y:830;--w:800;--h:130;padding:24px 32px;border-radius:28px">
+    <div class="hd" style="font-size:26px">Решает код, а не модель</div>
+    <div class="t" style="margin-top:10px;font-size:17px">Модель пишет ответ, а предлагать ли заявку — детерминированная политика: её можно проверить тестом и объяснить менеджеру</div>
+  </div>
+</section>
+
+<!-- ========== 13. Архитектура ========== -->
+<section class="slide" id="s13"><div class="sec"><i></i><span>Архитектура</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">13 / 25</div>
+  <h1 class="title">Одно ядро — для сабмита,<br>сайта и менеджера</h1>
+
+  <!-- Стрелки -->
+  <svg class="p" style="--x:0;--y:0;--w:1920;--h:1080" viewBox="0 0 1920 1080">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#FF0032" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g stroke="#FF0032" stroke-width="3" fill="none" marker-end="url(#ah)" stroke-linecap="round">
+      <line x1="488" y1="475" x2="552" y2="475"/>
+      <line x1="928" y1="475" x2="992" y2="475"/>
+      <line x1="1368" y1="475" x2="1432" y2="475"/>
+      <line x1="740" y1="628" x2="740" y2="672"/>
+      <line x1="552" y1="815" x2="488" y2="815"/>
+      <line x1="1180" y1="672" x2="1180" y2="628"/>
+      <line x1="1432" y1="815" x2="1368" y2="815"/>
+    </g>
+    <g font-family="Onest" font-size="15" font-weight="600" fill="#626C77" text-anchor="middle">
+      <text x="520" y="460">SSE</text><text x="960" y="460">вызов</text><text x="1400" y="460">LLM</text>
+      <text x="520" y="800">заявки</text><text x="1400" y="800">запуск</text>
+      <text x="790" y="656" text-anchor="start">заявка</text><text x="1230" y="656" text-anchor="start">вызов</text>
+    </g>
+  </svg>
+
+  <div class="p card arch" style="--x:120;--y:330;--w:360;--h:290"><div class="tag">Клиент · React / Vite</div><div class="hd">Витрина<br>и виджет</div><ul class="list"><li>Чат, мини-чат, голос</li><li>Встраивается одним &lt;script&gt;, Shadow DOM</li><li>Получает ответ потоком и блоки</li></ul></div>
+  <div class="p card black arch" style="--x:560;--y:330;--w:360;--h:290"><div class="tag">FastAPI · SSE · SQLite</div><div class="hd" style="text-transform:none">backend</div><ul class="list"><li>Сессии, история, карточка клиента</li><li>Политика заявки, журнал пробелов</li><li>Ограничение частоты, режим отладки</li></ul></div>
+  <div class="p card red arch" style="--x:1000;--y:330;--w:360;--h:290"><div class="tag">Общий код</div><div class="hd">core/ —<br>RAG-конвейер</div><ul class="list"><li>Поиск, реранкинг, генерация</li><li>Блоки и действия на странице</li><li>База: 19 файлов, 232 фрагмента</li></ul></div>
+  <div class="p card arch" style="--x:1440;--y:330;--w:360;--h:290"><div class="tag">Модели платформы</div><div class="hd">LLM-прокси</div><ul class="list"><li>Qwen3.8-27B — ответ</li><li>bge-m3 — эмбеддинги</li><li>Qwen3 Reranker 8B — реранкинг</li></ul><div class="t" style="font-size:15px;margin-top:10px">Демо-стенд — та же Qwen3.8-27B</div></div>
+
+  <div class="p card arch" style="--x:120;--y:680;--w:360;--h:270"><div class="tag">Сотрудник МТС</div><div class="hd">Кабинет<br>менеджера</div><ul class="list"><li>Заявки со сводкой и карточкой</li><li>Журнал пробелов базы</li><li>Отчёты метрик RAG</li></ul></div>
+  <div class="p card arch" style="--x:560;--y:680;--w:360;--h:270"><div class="tag">Передача заявок</div><div class="hd">LeadSink</div><ul class="list"><li>Файл или webhook</li><li>Дальше — CRM МТС без правок ядра</li></ul></div>
+  <div class="p card black arch" style="--x:1000;--y:680;--w:360;--h:270"><div class="tag">Пакетный сабмит</div><div class="hd">solution.py</div><ul class="list"><li>ZIP: ядро плоскими модулями</li><li>CSV вопросов → CSV ответов</li><li>Ответ для каждого ID за 20 мин</li></ul></div>
+  <div class="p card arch" style="--x:1440;--y:680;--w:360;--h:270"><div class="tag">Проверка</div><div class="hd">Платформа<br>хакатона</div><ul class="list"><li>Запускает solution.py</li><li>Сравнивает с эталоном</li></ul></div>
+  <style>
+    .arch{padding:26px 28px}
+    .arch .tag{font:600 15px/1.2 var(--body);letter-spacing:.04em;color:var(--g2)}
+    .arch.black .tag{color:var(--g4)} .arch.red .tag{color:var(--tint)}
+    .arch .hd{margin-top:12px;font-size:24px}
+    .arch ul{margin-top:16px;display:flex;flex-direction:column;gap:9px;font:400 17px/1.3 var(--body);color:var(--ink)}
+    .arch.black ul{color:#D0D4D9} .arch.red ul{color:#fff;font-weight:500}
+    .arch.red .list li::before{background:#fff}
+  </style>
+</section>
+
+<!-- ========== 14. RAG-конвейер ========== -->
+<section class="slide" id="s14"><div class="sec"><i></i><span>RAG-конвейер</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">14 / 25</div>
+  <h1 class="title">232 фрагмента → 25 → 5–8:<br>в ответ идёт только нужное</h1>
+
+  <div class="p flex" style="--x:120;--y:330;--w:1680">
+    <div class="card stg"><div class="num">01</div><div class="h">Нарезка</div><div class="t">По заголовкам H2/H3, 600–1500 символов</div><div class="big">232</div><div class="cap">19 файлов</div></div><i class="ar g"></i>
+    <div class="card stg"><div class="num">02</div><div class="h">Разбор запроса</div><div class="t">Тема, товары, числа; нужен ли уточняющий вопрос</div><div class="big">1</div><div class="cap">намерение</div></div><i class="ar g"></i>
+    <div class="card red stg"><div class="num">03</div><div class="h">Гибридный поиск</div><div class="t">BM25 + символьные n-граммы + bge-m3, слияние RRF</div><div class="big">25</div><div class="cap">кандидаты</div></div><i class="ar g"></i>
+    <div class="card red stg"><div class="num">04</div><div class="h">Реранкер</div><div class="t">Qwen3 Reranker 8B переставляет кандидатов</div><div class="big">5–8</div><div class="cap">в контекст</div></div><i class="ar g"></i>
+    <div class="card stg"><div class="num">05</div><div class="h">Генерация</div><div class="t">Qwen3.8-27B, 50–90 слов, сначала прямой ответ</div><div class="big">50–90</div><div class="cap">слов</div></div><i class="ar g"></i>
+    <div class="card stg"><div class="num">06</div><div class="h">Проверка чисел</div><div class="t">Числа ответа сверяются с найденными фрагментами</div><div class="big">0</div><div class="cap">чисел без опоры</div></div>
+  </div>
+  <style>
+    .stg{width:262px;height:370px;padding:24px;display:flex;flex-direction:column;flex:none}
+    .stg .h{margin-top:18px;font-size:22px}
+    .stg .t{margin-top:12px;font-size:17px}
+    .stg .big{margin-top:auto;font-size:48px}
+    .stg .cap{margin-top:12px;font:400 16px/1.2 var(--body);color:var(--g2)}
+    .stg.red .cap{color:var(--tint)} .stg.red .big{color:#fff}
+    i.ar.g{width:21px;height:14px;color:var(--g4);align-self:center}
+  </style>
+
+  <div class="p card black" style="--x:120;--y:730;--w:1680;--h:230;border-radius:32px;padding:36px 40px">
+    <div class="flex" style="gap:40px;height:100%;align-items:center">
+      <div style="width:420px;flex:none"><div class="kick">Лестница деградации</div><div class="hd" style="margin-top:14px;font-size:28px;line-height:1.25">Сбой модели не превращается в пустой ответ</div></div>
+      <div class="flex" style="gap:20px;flex:1">
+        <div class="card ink" style="flex:1;height:150px;padding:22px;border-radius:22px;background:var(--d2)"><div class="h" style="font-size:19px">Нет эмбеддингов</div><div class="t" style="font-size:16px;margin-top:10px">поиск только BM25</div></div>
+        <div class="card ink" style="flex:1;height:150px;padding:22px;border-radius:22px;background:var(--d2)"><div class="h" style="font-size:19px">Нет реранкера</div><div class="t" style="font-size:16px;margin-top:10px">порядок RRF</div></div>
+        <div class="card ink" style="flex:1;height:150px;padding:22px;border-radius:22px;background:var(--d2)"><div class="h" style="font-size:19px">Генерация упала</div><div class="t" style="font-size:16px;margin-top:10px">выжимка из найденных фрагментов</div></div>
+        <div class="card red" style="flex:1;height:150px;padding:22px;border-radius:22px"><div class="h" style="font-size:19px">Итог</div><div class="t" style="font-size:16px;margin-top:10px">ответ для каждого вопроса</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .a{position:absolute}
+  .eyebrow{font:600 16px/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--g2)}
+</style>
+<!-- ========== 15. Качество ========== -->
+<section class="slide" id="s15"><div class="sec"><i></i><span>Качество</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">15 / 25</div>
+  <h1 class="title">0,635 на платформе:<br>каждая отправка — одна гипотеза</h1>
+
+  <div class="p card" style="--x:120;--y:320;--w:1100;--h:640;padding:0;border-radius:32px">
+    <div class="a" style="left:40px;top:30px;font:600 24px/1.2 var(--body);color:var(--ink)">Оценка платформы по отправкам</div>
+    <div class="a" style="left:40px;top:66px;font:400 16px/1.3 var(--body);color:var(--g2)">шкала от 0,40 · красным — лучший результат · пунктир — первая отправка 0,527</div>
+    <svg class="p" style="--x:40;--y:112;--w:1020;--h:470" viewBox="0 0 1020 470" role="img" aria-label="Оценки платформы по отправкам, шкала от 0,40"><line x1="44" x2="908" y1="376" y2="376" stroke="#BBC1C7" stroke-width="2"/><text x="34" y="381" text-anchor="end" font-size="15" fill="#626C77">0,40</text><line x1="44" x2="908" y1="307.6" y2="307.6" stroke="#E2E5EB" stroke-width="1.5"/><text x="34" y="312.6" text-anchor="end" font-size="15" fill="#626C77">0,45</text><line x1="44" x2="908" y1="239.20000000000002" y2="239.20000000000002" stroke="#E2E5EB" stroke-width="1.5"/><text x="34" y="244.20000000000002" text-anchor="end" font-size="15" fill="#626C77">0,50</text><line x1="44" x2="908" y1="170.79999999999998" y2="170.79999999999998" stroke="#E2E5EB" stroke-width="1.5"/><text x="34" y="175.79999999999998" text-anchor="end" font-size="15" fill="#626C77">0,55</text><line x1="44" x2="908" y1="102.40000000000003" y2="102.40000000000003" stroke="#E2E5EB" stroke-width="1.5"/><text x="34" y="107.40000000000003" text-anchor="end" font-size="15" fill="#626C77">0,60</text><line x1="44" x2="908" y1="34" y2="34" stroke="#E2E5EB" stroke-width="1.5"/><text x="34" y="39" text-anchor="end" font-size="15" fill="#626C77">0,65</text><path d="M14 390 l10 -8 l8 10 l10 -8" fill="none" stroke="#969FA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(-4 4)"/><line x1="44" x2="908" y1="202.264" y2="202.264" stroke="#FF0032" stroke-width="2.5" stroke-dasharray="9 7" opacity=".75"/><text x="920" y="198.264" font-size="15" font-weight="600" fill="#FF0032">первая</text><text x="920" y="217.264" font-size="15" font-weight="600" fill="#FF0032">отправка</text><text x="920" y="236.264" font-size="15" font-weight="600" fill="#FF0032">0,527</text><path d="M58 376 V206.264 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="68" y="193.264" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,527</text><path d="M83 376 V170.69599999999997 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="93" y="157.69599999999997" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,553</text><path d="M108 376 V317.072 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="118" y="304.072" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,446</text><path d="M133 376 V128.28800000000007 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="143" y="115.28800000000007" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,584</text><path d="M158 376 V218.57600000000002 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="168" y="205.57600000000002" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,518</text><text x="118" y="408" text-anchor="middle" font-size="18" font-weight="600" fill="#1D2023">11.11</text><path d="M201 376 V262.35200000000003 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="211" y="249.35200000000003" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,486</text><path d="M226 376 V352.64000000000004 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="236" y="339.64000000000004" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,420</text><path d="M251 376 V252.77600000000004 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="261" y="239.77600000000004" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,493</text><path d="M276 376 V267.82400000000007 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="286" y="254.82400000000007" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,482</text><path d="M301 376 V302.024 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="311" y="289.024" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,457</text><text x="261" y="408" text-anchor="middle" font-size="18" font-weight="600" fill="#1D2023">12.11</text><path d="M344 376 V110.50400000000008 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#1D2023"/><text x="354" y="97.50400000000008" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,597</text><path d="M369 376 V214.472 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="379" y="201.472" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,521</text><path d="M394 376 V159.75199999999995 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="404" y="146.75199999999995" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,561</text><path d="M419 376 V109.13600000000008 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#1D2023"/><text x="429" y="96.13600000000008" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,598</text><path d="M444 376 V133.76000000000008 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="454" y="120.76000000000008" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,580</text><text x="404" y="408" text-anchor="middle" font-size="18" font-weight="600" fill="#1D2023">13.11</text><path d="M487 376 V121.44800000000009 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="497" y="108.44800000000009" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,589</text><path d="M512 376 V136.4960000000001 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="522" y="123.4960000000001" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,578</text><path d="M537 376 V243.20000000000002 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="547" y="230.20000000000002" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,500</text><path d="M562 376 V113.24000000000007 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#1D2023"/><text x="572" y="100.24000000000007" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,595</text><path d="M587 376 V58.52000000000004 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#FF0032"/><text x="597" y="45.52000000000004" text-anchor="middle" font-size="16" font-weight="700" fill="#FF0032">,635</text><text x="547" y="408" text-anchor="middle" font-size="18" font-weight="600" fill="#1D2023">14.11</text><path d="M630 376 V274.66400000000004 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="640" y="261.66400000000004" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,477</text><path d="M655 376 V152.9120000000001 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="665" y="139.9120000000001" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,566</text><path d="M680 376 V105.03200000000004 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#1D2023"/><text x="690" y="92.03200000000004" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,601</text><path d="M705 376 V143.3360000000001 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="715" y="130.3360000000001" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,573</text><path d="M730 376 V162.48799999999997 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="740" y="149.48799999999997" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,559</text><text x="690" y="408" text-anchor="middle" font-size="18" font-weight="600" fill="#1D2023">15.11</text><path d="M773 376 V174.79999999999998 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="783" y="161.79999999999998" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,550</text><path d="M798 376 V70.83200000000005 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#1D2023"/><text x="808" y="57.83200000000005" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,626</text><path d="M823 376 V87.24800000000005 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#1D2023"/><text x="833" y="74.24800000000005" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,614</text><path d="M848 376 V184.37599999999998 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#BBC1C7"/><text x="858" y="171.37599999999998" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,543</text><path d="M873 376 V103.66400000000004 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 V376 Z" fill="#1D2023"/><text x="883" y="90.66400000000004" text-anchor="middle" font-size="11" font-weight="500" fill="#626C77">,602</text><text x="833" y="408" text-anchor="middle" font-size="18" font-weight="600" fill="#1D2023">16.11</text></svg>
+    <div class="a" style="left:40px;top:578px;width:1020px;font:400 16px/1.35 var(--body);color:var(--g2)">Провалы 12.11 — неудачные гипотезы, откатили. Повтор одной сборки: 0,598 / 0,589 — шум ≈ 0,01; подсказка параметра дала +0,041. 16.11 — рассуждение модели: до 0,626, основу не обошло; итог — default 0,635</div>
+  </div>
+
+  <div class="p card red" style="--x:1260;--y:320;--w:540;--h:180;padding:24px 32px;border-radius:28px">
+    <div style="font:500 72px/1 var(--head);letter-spacing:-.04em;color:#fff">0,635</div>
+    <div class="t" style="margin-top:20px;font-size:18px">лучший результат на платформе; старт был 0,527</div>
+  </div>
+  <div class="p" style="--x:1260;--y:520;--w:540;display:flex;flex-direction:column;gap:12px">
+    <div class="card kp"><span class="kv">≈ 0,01</span><span class="t">шум: повтор одной и той же сборки</span></div>
+    <div class="card kp"><span class="kv" style="font-size:22px">0,7·M + 0,3·W</span><span class="t">локальный судья: совпадение с эталоном и победа над baseline</span></div>
+    <div class="card kp"><span class="kv">28</span><span class="t">метрик RAG в 7 группах: поиск, контекст, ответ, устойчивость</span></div>
+    <div class="card kp"><span class="kv">7 раз</span><span class="t">локальный стенд ошибся в знаке — решения принимаем по платформе</span></div>
+  </div>
+  <style>
+    .kp{height:100px;padding:0 28px;border-radius:22px;display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center}
+    .kp .kv{font:500 28px/1.1 var(--head);letter-spacing:-.03em;color:var(--black);white-space:nowrap}
+    .kp .t{font-size:16px;line-height:1.3}
+  </style>
+</section>
+
+<!-- ========== 16. Скорость и стабильность ========== -->
+<section class="slide" id="s16"><div class="sec"><i></i><span>Скорость и стабильность</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">16 / 25</div>
+  <h1 class="title">Быстро в чате, без пропусков<br>в пакетном прогоне</h1>
+
+  <div class="p card" style="--x:120;--y:320;--w:1680;--h:300;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:34px">Онлайн-чат</div>
+    <div class="a hd" style="left:40px;top:60px;font-size:26px">Клиент видит ответ сразу, остальное догружается</div>
+    <div class="a" style="left:40px;top:170px;width:1600px;height:8px;border-radius:4px;background:var(--line)"></div>
+    <div class="a" style="left:40px;top:170px;width:186px;height:8px;border-radius:4px;background:var(--red)"></div>
+    <div class="a" style="left:232px;top:170px;width:642px;height:8px;border-radius:4px;background:var(--ink)"></div>
+    <div class="a" style="left:880px;top:170px;width:754px;height:8px;border-radius:4px;background:var(--g4)"></div>
+    <i class="a" style="left:32px;top:166px;width:16px;height:16px;border-radius:50%;background:var(--red)"></i>
+    <i class="a" style="left:224px;top:166px;width:16px;height:16px;border-radius:50%;background:var(--ink)"></i>
+    <i class="a" style="left:872px;top:166px;width:16px;height:16px;border-radius:50%;background:var(--ink)"></i>
+    <div class="a" style="left:40px;top:198px;width:170px"><div class="h" style="color:var(--red);font-size:22px">до 2 с</div><div class="t" style="font-size:16px;margin-top:8px">первый токен (цель)</div></div>
+    <div class="a" style="left:232px;top:198px;width:600px"><div class="h" style="font-size:22px">поток SSE</div><div class="t" style="font-size:16px;margin-top:8px">ответ печатается по словам</div></div>
+    <div class="a" style="left:880px;top:198px;width:700px"><div class="h" style="font-size:22px;color:var(--g2)">после done, до 15 с</div><div class="t" style="font-size:16px;margin-top:8px">блоки, действия, карточка клиента</div></div>
+  </div>
+
+  <div class="p card black" style="--x:120;--y:650;--w:1680;--h:310;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:34px;color:var(--g3)">Пакетный сабмит</div>
+    <div class="a hd" style="left:40px;top:60px;font-size:26px">Лимит 20 минут — свой срок раньше</div>
+    <div class="a" style="left:40px;top:150px;width:1000px;height:36px;border-radius:10px;background:var(--d2)"></div>
+    <div class="a" style="left:40px;top:150px;width:825px;height:36px;border-radius:10px;background:var(--red)"></div>
+    <div class="a" style="left:863px;top:136px;width:4px;height:64px;border-radius:2px;background:#fff"></div>
+    <div class="a" style="left:40px;top:204px;font:400 15px/1.2 var(--body);color:var(--g3)">0</div>
+    <div class="a" style="left:700px;top:204px;width:330px;font:600 15px/1.2 var(--body);color:#fff">16–17 мин — свой срок</div>
+    <div class="a" style="left:966px;top:204px;font:400 15px/1.2 var(--body);color:var(--g3);text-align:right;width:74px">20 мин</div>
+    <div class="a t" style="left:40px;top:244px;width:960px;font-size:17px">Не успели — отдаём лучшее, что есть, но строку для каждого ID</div>
+    <div class="a" style="left:1100px;top:110px;width:170px"><div class="hd" style="font-size:44px;color:#fff;letter-spacing:-.04em">4</div><div class="t" style="font-size:15px;margin-top:14px">повтора запроса при сбое прокси</div></div>
+    <div class="a" style="left:1290px;top:110px;width:170px"><div class="hd" style="font-size:44px;color:#fff;letter-spacing:-.04em">2-й</div><div class="t" style="font-size:15px;margin-top:14px">проход по слабым ответам, если есть время</div></div>
+    <div class="a" style="left:1480px;top:110px;width:170px"><div class="hd" style="font-size:44px;color:var(--red);letter-spacing:-.04em">100%</div><div class="t" style="font-size:15px;margin-top:14px">ID получают ответ</div></div>
+  </div>
+</section>
+
+<!-- ========== 17. Заявка менеджеру ========== -->
+<section class="slide" id="s17"><div class="sec"><i></i><span>Заявка менеджеру</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">17 / 25</div>
+  <h1 class="title">Менеджер получает не телефон,<br>а готовый разбор клиента</h1>
+
+  <div class="p card white" style="--x:120;--y:320;--w:700;--h:640;padding:0;border-radius:32px">
+    <div class="accent" style="--accent-w:12px"></div>
+    <div class="a hd" style="left:36px;top:36px;font-size:26px">Заявка #0142</div>
+    <span class="a pill tint" style="right:36px;top:34px;font-size:15px;padding:8px 16px">квалифицирован</span>
+    <div class="a" style="left:36px;top:84px;font:400 16px/1.2 var(--body);color:var(--g3)">Иван Петров · ООО «Пример» · +7 900 000-00-00</div>
+    <div class="a" style="left:36px;top:124px;width:628px">
+      <div class="srow"><span>Клиент и объект</span><b>Завод, Татарстан, ≈ 700 кВт</b></div>
+      <div class="srow"><span>Задача</span><b>Покупка электроэнергии на оптовом рынке</b></div>
+      <div class="srow"><span>Параметры</span><b>Мощность известна; категория — нет</b></div>
+      <div class="srow"><span>Товары и почему</span><b>Работа через сбытовую компанию — порог мощности</b></div>
+      <div class="srow"><span>Что объяснили</span><b>Два способа выхода на ОРЭМ, требования</b></div>
+      <div class="srow"><span>Открытые вопросы</span><b>Ценовая категория, профиль потребления</b></div>
+      <div class="srow last"><span>Следующий шаг</span><b>Рассчитать экономию, созвониться</b></div>
+    </div>
+  </div>
+  <style>
+    .srow{height:68px;border-top:1px solid var(--line);padding-top:11px}
+    .srow span{display:block;font:600 14px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--g3)}
+    .srow b{display:block;margin-top:7px;font:400 18px/1.25 var(--body);color:var(--ink)}
+    .srow.last span{color:var(--red)} .srow.last b{font-weight:600}
+  </style>
+
+  <div class="shot has-img" data-slot="15-manager-cabinet" style="--x:860;--y:320;--w:940;--h:520"><div class="shot-bar"><i></i><i></i><i></i><b></b></div><div class="shot-body"><img src="../shots/15-manager-cabinet.png" alt="Кабинет менеджера: заявки с квалификацией клиента и полями, собранными из диалога (данные клиента вымышлены)"></div></div>
+  <div class="p flex wrap" style="--x:860;--y:868;--w:940;gap:12px">
+    <span class="pill">Карточка клиента</span><span class="pill">Сводка</span><span class="pill">История диалога</span><span class="pill">Журнал пробелов</span><span class="pill">Отчёты метрик</span>
+  </div>
+  <div class="p t" style="--x:860;--y:936;font-size:15px;color:var(--g3)">Пример сводки условный: данные клиента вымышлены</div>
+</section>
+
+<!-- ========== 18. Режим отладки ========== -->
+<section class="slide dark" id="s18"><div class="sec"><i></i><span>Прозрачность</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">18 / 25</div>
+  <h1 class="title">Режим отладки: видно,<br>почему ответ именно такой</h1>
+
+  <div class="shotoffset" style="left:148px;top:348px;width:1000px;height:600px"></div><div class="shot has-img dark" data-slot="16-debug-mode" style="--x:120;--y:320;--w:1000;--h:600"><div class="shot-bar"><i></i><i></i><i></i><b></b></div><div class="shot-body"><img src="../shots/16-debug-mode.png" alt="Режим отладки в чате (тёмная тема): под ответом метрики RAG — поиск, контекст, чанкинг"></div></div>
+
+  <div class="p" style="--x:1220;--y:326;--w:580;display:flex;flex-direction:column">
+    <div class="dbg"><span class="n">01</span><div><div class="h">Этапы и время</div><div class="t">разбор, поиск, реранкинг, генерация — в мс</div></div></div>
+    <div class="dbg"><span class="n">02</span><div><div class="h">Найденные фрагменты</div><div class="t">источник, оценка, что ушло в контекст</div></div></div>
+    <div class="dbg"><span class="n">03</span><div><div class="h">Карточка клиента</div><div class="t">что извлекли правила и модель</div></div></div>
+    <div class="dbg"><span class="n">04</span><div><div class="h">Метрики RAG</div><div class="t">точность поиска и опора ответа на контекст</div></div></div>
+    <div class="dbg"><span class="n">05</span><div><div class="h">Оценка судьи</div><div class="t">сравнение с эталоном на демо-вопросах</div></div></div>
+    <div class="dbg"><span class="n">06</span><div><div class="h">Лайки и дизлайки</div><div class="t">обратная связь по каждому ответу</div></div></div>
+  </div>
+  <style>
+    .dbg{display:flex;gap:26px;align-items:flex-start;height:100px;border-bottom:1px solid var(--d2);padding-top:4px}
+    .dbg:last-child{border-bottom:0}
+    .dbg .n{font:500 20px/1.3 var(--head);color:var(--red);width:44px;flex:none}
+    .dbg .h{font-size:24px}
+    .dbg .t{font-size:17px;margin-top:8px}
+  </style>
+</section>
+
+<style>
+  .a{position:absolute}
+  .eyebrow{font:600 16px/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--g2)}
+</style>
+<!-- ========== 19. Примеры работы ========== -->
+<section class="slide" id="s19"><div class="sec"><i></i><span>Примеры работы</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">19 / 25</div>
+  <h1 class="title">Три вопроса — три разных<br>поведения консультанта</h1>
+
+  <div class="p" style="--x:120;--y:320"><span class="pill red" style="font-size:16px">Сравнение товаров</span></div>
+  <div class="p h" style="--x:120;--y:372;--w:540;font-size:22px">«Сравни iRZ ATM21 и Антей»</div>
+  <div class="shot has-img" data-slot="17-example-compare" style="--x:120;--y:420;--w:540;--h:390"><div class="shot-bar"><i></i><i></i><i></i><b></b></div><div class="shot-body"><img src="../shots/17-example-compare.png" alt="Пример 1: сравнение двух товаров с ценами из каталога, ниже — блоки товаров, диаграммы и таблицы"></div></div>
+  <ul class="p list ex" style="--x:120;--y:840;--w:540"><li>Диаграмма цен и таблица под ответом</li><li>Карточки товаров с переходом</li><li>Без уточняющего вопроса</li></ul>
+
+  <div class="p" style="--x:690;--y:320"><span class="pill black" style="font-size:16px">Честный отказ</span></div>
+  <div class="p h" style="--x:690;--y:372;--w:540;font-size:22px">Вопрос, которого нет в базе</div>
+  <div class="shot has-img" data-slot="17-example-refusal" style="--x:690;--y:420;--w:540;--h:390"><div class="shot-bar"><i></i><i></i><i></i><b></b></div><div class="shot-body"><img src="../shots/17-example-refusal.png" alt="Пример 2: честный отказ и предложение связаться со специалистом"></div></div>
+  <ul class="p list ex" style="--x:690;--y:840;--w:540"><li>Не выдумывает факты и цены</li><li>Предлагает связаться со специалистом</li><li>Вопрос — в журнал пробелов</li></ul>
+
+  <div class="p" style="--x:1260;--y:320"><span class="pill red" style="font-size:16px">Консультация и заявка</span></div>
+  <div class="p h" style="--x:1260;--y:372;--w:540;font-size:22px">«Как выйти на оптовый рынок?»</div>
+  <div class="shot has-img" data-slot="17-example-lead" style="--x:1260;--y:420;--w:540;--h:390"><div class="shot-bar"><i></i><i></i><i></i><b></b></div><div class="shot-body"><img src="../shots/17-example-lead.png" alt="Пример 3: оптовый рынок — консультант учёл регион и мощность и уточняет ценовую категорию, варианты кнопками"></div></div>
+  <ul class="p list ex" style="--x:1260;--y:840;--w:540"><li>Уточняющий вопрос с кнопками</li><li>Карточка клиента заполняется сама</li><li>Форма заявки и сводка менеджеру</li></ul>
+  <style>.ex{display:flex;flex-direction:column;gap:12px;font:400 18px/1.3 var(--body);color:var(--ink)}</style>
+</section>
+
+<!-- ========== 20. Безопасность и поставка ========== -->
+<section class="slide" id="s20"><div class="sec"><i></i><span>Безопасность и поставка</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">20 / 25</div>
+  <h1 class="title">Закрыто, ограничено,<br>запускается одной командой</h1>
+
+  <div class="p" style="--x:120;--y:320;--w:820;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card sc"><span class="dot"></span><div class="h">Общий вход на стенде</div><div class="t">htpasswd и подписанная cookie; без входа закрыты страницы и API</div></div>
+    <div class="card sc"><span class="dot"></span><div class="h">Лимит частоты</div><div class="t">20 сообщений в минуту с одного адреса (настраивается)</div></div>
+    <div class="card sc"><span class="dot"></span><div class="h">Модель не управляет страницей</div><div class="t">Блоки — по схеме, ссылки — только на известные страницы</div></div>
+    <div class="card sc"><span class="dot"></span><div class="h">Изоляция виджета</div><div class="t">Shadow DOM: стили сайта и консультанта не смешиваются</div></div>
+    <div class="card sc"><span class="dot"></span><div class="h">Секреты — только в .env</div><div class="t">Ключей нет в репозитории и в сборке сабмита</div></div>
+    <div class="card sc"><span class="dot"></span><div class="h">Данные кейса не публикуются</div><div class="t">База знаний и эталоны остаются локально</div></div>
+  </div>
+  <style>
+    .sc{height:198px;padding:28px;border-radius:26px}
+    .sc .h{margin-top:16px;font-size:21px;line-height:1.2}
+    .sc .t{margin-top:12px;font-size:16px;line-height:1.35}
+    .dl{height:72px}
+    .dl b{display:block;font:600 19px/1.2 var(--body);color:#fff}
+    .dl span{display:block;margin-top:6px;font:400 16px/1.3 var(--body);color:var(--g3)}
+  </style>
+
+  <div class="p card black" style="--x:980;--y:320;--w:820;--h:640;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:38px;color:var(--g3)">Поставка</div>
+    <div class="a" style="left:40px;top:74px;width:740px;height:84px;border-radius:18px;background:var(--d2);font:500 26px/84px var(--body);color:#fff;padding-left:28px">$ docker compose up --build</div>
+    <div class="a" style="left:40px;top:190px;width:740px">
+      <div class="dl"><b style="color:var(--red)">/health → ready</b><span>индекс построен — сервис готов</span></div>
+      <div class="dl"><b>/  ·  /site  ·  /history</b><span>чат, демо-сайт с виджетом, кабинет менеджера</span></div>
+      <div class="dl"><b>tools/build_submission.py</b><span>ZIP сабмита одной командой, ядро плоскими модулями</span></div>
+      <div class="dl"><b>data/requirements.txt</b><span>только разрешённые платформой зависимости и версии</span></div>
+      <div class="dl"><b>offline_checks.py</b><span>проверки без модели перед каждой отправкой</span></div>
+      <div class="dl"><b>tools/mock_proxy.py</b><span>заглушка прокси: демо всего потока без ключа</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 21. Сценарий внедрения ========== -->
+<section class="slide" id="s21"><div class="sec"><i></i><span>Сценарий внедрения</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">21 / 25</div>
+  <h1 class="title">Подключается по уровням —<br>от одного тега до действий</h1>
+
+  <div class="p card" style="--x:120;--y:480;--w:540;--h:300;padding:32px;border-radius:30px">
+    <div class="lv" style="color:var(--red)">Уровень 1</div>
+    <div class="hd lvh">Чат</div>
+    <div class="t lvt">Один тег &lt;script&gt; на любой странице. Ответы по базе знаний, заявка менеджеру</div>
+  </div>
+  <div class="p card black" style="--x:690;--y:400;--w:540;--h:380;padding:32px;border-radius:30px">
+    <div class="lv" style="color:var(--g3)">Уровень 2</div>
+    <div class="hd lvh">Чат знает страницу</div>
+    <div class="t lvt">Видит, где клиент; даёт ссылки на места, подсвечивает фразу-источник. Нужно описание страниц</div>
+  </div>
+  <div class="p card red" style="--x:1260;--y:320;--w:540;--h:460;padding:32px;border-radius:30px">
+    <div class="lv" style="color:#fff">Уровень 3</div>
+    <div class="hd lvh">Чат с действиями</div>
+    <div class="t lvt">Переходы, гид по странице, подсветка элементов, фильтр магазина. Только с согласия клиента</div>
+  </div>
+  <style>
+    .lv{font:600 15px/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase}
+    .lvh{margin-top:16px;font-size:30px;line-height:1.15}
+    .lvt{margin-top:16px;font-size:19px;line-height:1.4}
+    .card.red .lvt{color:#fff}
+    .bt{height:150px;padding:24px;border-radius:24px}
+    .bt .h{margin-top:0;font-size:20px;display:flex;gap:12px;align-items:center}
+    .bt .t{margin-top:12px;font-size:16px;line-height:1.35}
+  </style>
+
+  <div class="p" style="--x:120;--y:810;--w:1680;display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+    <div class="card bt"><div class="h"><span class="dot"></span>LeadSink → CRM</div><div class="t">Заявки в JSONL-файл или webhook; CRM МТС — без правок ядра</div></div>
+    <div class="card bt"><div class="h"><span class="dot"></span>Журнал пробелов</div><div class="t">Вопросы без ответа → редактор пополняет базу знаний</div></div>
+    <div class="card bt"><div class="h"><span class="dot"></span>Голос в виджете</div><div class="t">Вопрос голосом, ответ текстом и блоками</div></div>
+    <div class="card bt"><div class="h"><span class="dot"></span>Выгрузка CSV</div><div class="t">Заявки и журнал — из кабинета менеджера</div></div>
+  </div>
+</section>
+
+<!-- ========== 22. Ограничения и развитие ========== -->
+<section class="slide" id="s22"><div class="sec"><i></i><span>Ограничения и развитие</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">22 / 25</div>
+  <h1 class="title">Что ещё не проверено<br>и куда растём</h1>
+
+  <div class="p card" style="--x:120;--y:320;--w:800;--h:640;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:36px">Ограничения — честно</div>
+    <div class="a" style="left:40px;top:76px;width:720px">
+      <div class="lim"><b>Качество вне платформы не измерено</b><span>По оценкам платформы; стенд на той же Qwen3.8-27B, но у другого провайдера</span></div>
+      <div class="lim"><b>Блоки страниц проверены на заглушке</b><span>С моделью — выборочно на демо-стенде</span></div>
+      <div class="lim"><b>Лимит частоты в памяти процесса</b><span>Для нескольких экземпляров нужен общий счётчик</span></div>
+      <div class="lim"><b>Голос не проверен на телефоне</b><span>Только настольные браузеры</span></div>
+      <div class="lim"><b>Лимиты провайдера стенда</b><span>Модель через OpenAI-совместимый сервис (DeepInfra); при превышении — задержка</span></div>
+      <div class="lim"><b>Сессия не переживает перезагрузку</b><span>Намеренно: каждый разговор — с чистого листа</span></div>
+    </div>
+  </div>
+  <style>
+    .lim{height:92px;border-bottom:1px solid var(--line)}
+    .lim:last-child{border-bottom:0}
+    .lim b{display:block;font:600 20px/1.2 var(--body);color:var(--ink)}
+    .lim span{display:block;margin-top:8px;font:400 16px/1.35 var(--body);color:var(--g2)}
+    .dv{height:136px;padding:26px 32px;border-radius:26px;display:grid;grid-template-columns:96px 1fr;align-items:start}
+    .dv .dn{font:500 28px/1.1 var(--head);color:var(--red)}
+    .dv .h{font-size:22px}
+    .dv .t{margin-top:10px;font-size:17px;line-height:1.35}
+    .dv.hot .dn,.dv.hot .h,.dv.hot .t{color:#fff}
+  </style>
+
+  <div class="p eyebrow" style="--x:980;--y:322">Развитие</div>
+  <div class="p" style="--x:980;--y:360;--w:820;display:flex;flex-direction:column;gap:16px">
+    <div class="card red dv hot"><span class="dn">P4</span><div><div class="h">Режим для менеджеров МТС</div><div class="t">Консультант помогает сотруднику: подсказки по клиенту и продуктам</div></div></div>
+    <div class="card white dv"><span class="dn"><i class="ar rd"></i></span><div><div class="h">Порог отказа</div><div class="t">Настраиваемая граница, когда честнее сказать «не знаю»</div></div></div>
+    <div class="card white dv"><span class="dn"><i class="ar rd"></i></span><div><div class="h">Манифест страниц</div><div class="t">Сайт сам описывает места для ссылок и действий</div></div></div>
+    <div class="card white dv"><span class="dn"><i class="ar rd"></i></span><div><div class="h">Интеграция с CRM</div><div class="t">Заявка со сводкой — сразу в карточку сделки</div></div></div>
+  </div>
+</section>
+
+<!-- ========== 23. Команда ========== -->
+<section class="slide" id="s23"><div class="sec"><i></i><span>Команда</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">23 / 25</div>
+  <h1 class="title">Команда проекта</h1>
+  <p class="p" style="--x:120;--y:222;--w:1200;font-size:24px;line-height:1.4;color:var(--g2)">Кто за что отвечал: от поиска по базе знаний до интерфейса и кабинета менеджера</p>
+  <div class="p team" style="--x:120;--y:306;--w:1680;--h:676;grid-template-columns:repeat(5,1fr)"><div class="card tm"><div class="tm-top"><div class="tm-av"><img src="../shots/team/backend.jpg" alt="Григорьев Владислав Алексеевич"></div><span class="tm-n">01</span></div><div class="tm-name">Григорьев Владислав Алексеевич</div><div class="pill tint tm-role">Backend-разработчик</div><div class="kick tm-k">Задачи</div><ul class="list tm-list"><li>Сервис диалога и потоковые ответы</li><li>API заявок, сессий и кабинета менеджера</li><li>Docker и выкатка на стенд</li></ul></div><div class="card tm"><div class="tm-top"><div class="tm-av"><img src="../shots/team/analyst.jpg" alt="Кузнецов Павел Дмитриевич"></div><span class="tm-n">02</span></div><div class="tm-name">Кузнецов Павел Дмитриевич</div><div class="pill tint tm-role">Аналитик данных</div><div class="kick tm-k">Задачи</div><ul class="list tm-list"><li>Разбор базы знаний и вопросов кейса</li><li>Метрики RAG и отчёты оценки</li><li>Сравнение вариантов ответа</li></ul></div><div class="card tm"><div class="tm-top"><div class="tm-av"><img src="../shots/team/designer.jpg" alt="Соколова Арина Витальевна"></div><span class="tm-n">03</span></div><div class="tm-name">Соколова Арина Витальевна</div><div class="pill tint tm-role">Дизайнер</div><div class="kick tm-k">Задачи</div><ul class="list tm-list"><li>Дизайн витрины и окна консультанта</li><li>Палитра МТС, светлая и тёмная темы</li><li>Презентация и шоурил</li></ul></div><div class="card tm"><div class="tm-top"><div class="tm-av"><img src="../shots/team/frontend.jpg" alt="Островский Иван Дмитриевич"></div><span class="tm-n">04</span></div><div class="tm-name">Островский Иван Дмитриевич</div><div class="pill tint tm-role">Frontend-разработчик и руководитель проекта</div><div class="kick tm-k">Задачи</div><ul class="list tm-list"><li>Чат, виджет и витрина на React</li><li>Действия на странице: подсветка, переходы, сравнение</li><li>План работ и сборка сабмита</li></ul></div><div class="card tm"><div class="tm-top"><div class="tm-av"><img src="../shots/team/ml-engineer.jpg" alt="Хусаинов Дмитрий Робертович"></div><span class="tm-n">05</span></div><div class="tm-name">Хусаинов Дмитрий Робертович</div><div class="pill tint tm-role">AI/ML-инженер</div><div class="kick tm-k">Задачи</div><ul class="list tm-list"><li>Поиск по базе знаний и реранкер</li><li>Промпты и режимы ответа модели</li><li>Пакетный сабмит solution.py</li></ul></div></div>
+</section>
+
+<!-- ========== 24. Финал ========== -->
+<section class="slide redbg" id="s24"><div class="sec"><i></i><span>Попробуйте сами</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">24 / 25</div>
+  <h1 class="a" style="left:120px;top:190px;font:500 88px/1.12 var(--head);letter-spacing:-.04em;color:#fff;white-space:nowrap">Спросите консультанта<br>сами — он покажет</h1>
+
+  <div class="p card white" style="--x:120;--y:560;--w:820;--h:300;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:40px;color:var(--red)">Интерфейс</div>
+    <a class="a" href="https://energytool.armacode.org" style="left:40px;top:84px;width:740px;font:500 40px/1.2 var(--head);letter-spacing:-.03em;color:var(--black)">energytool.armacode.org</a>
+    <div class="a t" style="left:40px;top:176px;width:740px;font-size:18px">Открыт без входа: <a href="https://energytool.armacode.org/chat" style="color:var(--link);font-weight:600">/chat</a> — отладка, <a href="https://energytool.armacode.org/site" style="color:var(--link);font-weight:600">/site</a> — витрина, <a href="https://energytool.armacode.org/history" style="color:var(--link);font-weight:600">/history</a> — кабинет</div>
+  </div>
+  <div class="p card black" style="--x:980;--y:560;--w:820;--h:300;padding:0;border-radius:32px">
+    <div class="a eyebrow" style="left:40px;top:40px;color:var(--g3)">Репозиторий</div>
+    <a class="a" href="https://github.com/I14ks/Hack_and_Change_Golds_MTS_2026" style="left:40px;top:84px;width:740px;font:500 27px/1.3 var(--head);letter-spacing:-.03em;color:#fff">github.com/I14ks/<br>Hack_and_Change_Golds_MTS_2026</a>
+    <div class="a t" style="left:40px;top:176px;width:740px;font-size:18px">README: запуск, проверки, сборка ZIP</div>
+  </div>
+  <div class="p" style="--x:120;--y:900;--w:1500;font:500 22px/1.3 var(--body);color:#fff">Попросите сравнить модемы, спросите про оптовый рынок, нажмите «Действия на странице»</div>
+</section>
+
+
+<!-- ========== 25. QR-коды ========== -->
+<section class="slide dark" id="s25"><div class="sec"><i></i><span>Ссылки</span></div><div class="foot">МТС Energytool · ИИ-консультант · Hack&amp;Change 2026</div><div class="pn">25 / 25</div>
+  <h1 class="title">Наведите камеру — и попробуйте</h1>
+
+  <a class="p" href="https://energytool.armacode.org" style="--x:330;--y:262;--w:480;--h:480;background:#fff;border-radius:32px;display:block"><svg viewBox="-4 -4 37 37" width="100%" height="100%" shape-rendering="crispEdges" role="img" aria-label="QR-код: stand"><path d="M0,0H1V1H0zM1,0H2V1H1zM2,0H3V1H2zM3,0H4V1H3zM4,0H5V1H4zM5,0H6V1H5zM6,0H7V1H6zM9,0H10V1H9zM10,0H11V1H10zM11,0H12V1H11zM12,0H13V1H12zM14,0H15V1H14zM18,0H19V1H18zM19,0H20V1H19zM22,0H23V1H22zM23,0H24V1H23zM24,0H25V1H24zM25,0H26V1H25zM26,0H27V1H26zM27,0H28V1H27zM28,0H29V1H28zM0,1H1V2H0zM6,1H7V2H6zM9,1H10V2H9zM11,1H12V2H11zM16,1H17V2H16zM17,1H18V2H17zM20,1H21V2H20zM22,1H23V2H22zM28,1H29V2H28zM0,2H1V3H0zM2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM6,2H7V3H6zM10,2H11V3H10zM12,2H13V3H12zM14,2H15V3H14zM15,2H16V3H15zM17,2H18V3H17zM20,2H21V3H20zM22,2H23V3H22zM24,2H25V3H24zM25,2H26V3H25zM26,2H27V3H26zM28,2H29V3H28zM0,3H1V4H0zM2,3H3V4H2zM3,3H4V4H3zM4,3H5V4H4zM6,3H7V4H6zM12,3H13V4H12zM13,3H14V4H13zM16,3H17V4H16zM18,3H19V4H18zM22,3H23V4H22zM24,3H25V4H24zM25,3H26V4H25zM26,3H27V4H26zM28,3H29V4H28zM0,4H1V5H0zM2,4H3V5H2zM3,4H4V5H3zM4,4H5V5H4zM6,4H7V5H6zM9,4H10V5H9zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM18,4H19V5H18zM22,4H23V5H22zM24,4H25V5H24zM25,4H26V5H25zM26,4H27V5H26zM28,4H29V5H28zM0,5H1V6H0zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM11,5H12V6H11zM15,5H16V6H15zM16,5H17V6H16zM17,5H18V6H17zM19,5H20V6H19zM20,5H21V6H20zM22,5H23V6H22zM28,5H29V6H28zM0,6H1V7H0zM1,6H2V7H1zM2,6H3V7H2zM3,6H4V7H3zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM20,6H21V7H20zM22,6H23V7H22zM23,6H24V7H23zM24,6H25V7H24zM25,6H26V7H25zM26,6H27V7H26zM27,6H28V7H27zM28,6H29V7H28zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM16,7H17V8H16zM17,7H18V8H17zM18,7H19V8H18zM19,7H20V8H19zM0,8H1V9H0zM3,8H4V9H3zM5,8H6V9H5zM6,8H7V9H6zM8,8H9V9H8zM9,8H10V9H9zM10,8H11V9H10zM11,8H12V9H11zM14,8H15V9H14zM16,8H17V9H16zM20,8H21V9H20zM21,8H22V9H21zM23,8H24V9H23zM0,9H1V10H0zM2,9H3V10H2zM4,9H5V10H4zM5,9H6V10H5zM8,9H9V10H8zM10,9H11V10H10zM13,9H14V10H13zM15,9H16V10H15zM16,9H17V10H16zM20,9H21V10H20zM21,9H22V10H21zM22,9H23V10H22zM25,9H26V10H25zM28,9H29V10H28zM0,10H1V11H0zM2,10H3V11H2zM3,10H4V11H3zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM8,10H9V11H8zM9,10H10V11H9zM10,10H11V11H10zM12,10H13V11H12zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM17,10H18V11H17zM19,10H20V11H19zM21,10H22V11H21zM25,10H26V11H25zM26,10H27V11H26zM27,10H28V11H27zM1,11H2V12H1zM2,11H3V12H2zM4,11H5V12H4zM5,11H6V12H5zM11,11H12V12H11zM12,11H13V12H12zM13,11H14V12H13zM16,11H17V12H16zM18,11H19V12H18zM19,11H20V12H19zM20,11H21V12H20zM22,11H23V12H22zM26,11H27V12H26zM27,11H28V12H27zM1,12H2V13H1zM4,12H5V13H4zM5,12H6V13H5zM6,12H7V13H6zM9,12H10V13H9zM10,12H11V13H10zM12,12H13V13H12zM14,12H15V13H14zM15,12H16V13H15zM17,12H18V13H17zM20,12H21V13H20zM21,12H22V13H21zM22,12H23V13H22zM23,12H24V13H23zM25,12H26V13H25zM27,12H28V13H27zM28,12H29V13H28zM0,13H1V14H0zM2,13H3V14H2zM4,13H5V14H4zM5,13H6V14H5zM8,13H9V14H8zM10,13H11V14H10zM11,13H12V14H11zM13,13H14V14H13zM14,13H15V14H14zM15,13H16V14H15zM16,13H17V14H16zM17,13H18V14H17zM19,13H20V14H19zM20,13H21V14H20zM0,14H1V15H0zM4,14H5V15H4zM5,14H6V15H5zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM9,14H10V15H9zM11,14H12V15H11zM13,14H14V15H13zM14,14H15V15H14zM17,14H18V15H17zM24,14H25V15H24zM25,14H26V15H25zM26,14H27V15H26zM27,14H28V15H27zM28,14H29V15H28zM1,15H2V16H1zM2,15H3V16H2zM3,15H4V16H3zM5,15H6V16H5zM9,15H10V16H9zM10,15H11V16H10zM11,15H12V16H11zM12,15H13V16H12zM15,15H16V16H15zM17,15H18V16H17zM20,15H21V16H20zM25,15H26V16H25zM27,15H28V16H27zM3,16H4V17H3zM5,16H6V17H5zM6,16H7V17H6zM8,16H9V17H8zM10,16H11V17H10zM13,16H14V17H13zM17,16H18V17H17zM20,16H21V17H20zM21,16H22V17H21zM27,16H28V17H27zM1,17H2V18H1zM2,17H3V18H2zM3,17H4V18H3zM5,17H6V18H5zM7,17H8V18H7zM9,17H10V18H9zM10,17H11V18H10zM12,17H13V18H12zM13,17H14V18H13zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM20,17H21V18H20zM22,17H23V18H22zM23,17H24V18H23zM25,17H26V18H25zM28,17H29V18H28zM0,18H1V19H0zM2,18H3V19H2zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM7,18H8V19H7zM9,18H10V19H9zM11,18H12V19H11zM14,18H15V19H14zM15,18H16V19H15zM16,18H17V19H16zM20,18H21V19H20zM21,18H22V19H21zM22,18H23V19H22zM27,18H28V19H27zM28,18H29V19H28zM2,19H3V20H2zM3,19H4V20H3zM4,19H5V20H4zM8,19H9V20H8zM11,19H12V20H11zM14,19H15V20H14zM17,19H18V20H17zM18,19H19V20H18zM20,19H21V20H20zM21,19H22V20H21zM22,19H23V20H22zM24,19H25V20H24zM27,19H28V20H27zM28,19H29V20H28zM0,20H1V21H0zM2,20H3V21H2zM6,20H7V21H6zM8,20H9V21H8zM10,20H11V21H10zM11,20H12V21H11zM12,20H13V21H12zM15,20H16V21H15zM16,20H17V21H16zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM21,20H22V21H21zM22,20H23V21H22zM23,20H24V21H23zM24,20H25V21H24zM26,20H27V21H26zM8,21H9V22H8zM9,21H10V22H9zM14,21H15V22H14zM15,21H16V22H15zM19,21H20V22H19zM20,21H21V22H20zM24,21H25V22H24zM26,21H27V22H26zM27,21H28V22H27zM28,21H29V22H28zM0,22H1V23H0zM1,22H2V23H1zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM9,22H10V23H9zM12,22H13V23H12zM16,22H17V23H16zM17,22H18V23H17zM20,22H21V23H20zM22,22H23V23H22zM24,22H25V23H24zM27,22H28V23H27zM0,23H1V24H0zM6,23H7V24H6zM8,23H9V24H8zM10,23H11V24H10zM14,23H15V24H14zM16,23H17V24H16zM20,23H21V24H20zM24,23H25V24H24zM25,23H26V24H25zM26,23H27V24H26zM28,23H29V24H28zM0,24H1V25H0zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM6,24H7V25H6zM10,24H11V25H10zM11,24H12V25H11zM12,24H13V25H12zM16,24H17V25H16zM17,24H18V25H17zM20,24H21V25H20zM21,24H22V25H21zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM27,24H28V25H27zM0,25H1V26H0zM2,25H3V26H2zM3,25H4V26H3zM4,25H5V26H4zM6,25H7V26H6zM8,25H9V26H8zM9,25H10V26H9zM10,25H11V26H10zM19,25H20V26H19zM20,25H21V26H20zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM26,25H27V26H26zM28,25H29V26H28zM0,26H1V27H0zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM6,26H7V27H6zM9,26H10V27H9zM11,26H12V27H11zM12,26H13V27H12zM14,26H15V27H14zM16,26H17V27H16zM19,26H20V27H19zM20,26H21V27H20zM24,26H25V27H24zM25,26H26V27H25zM26,26H27V27H26zM28,26H29V27H28zM0,27H1V28H0zM6,27H7V28H6zM10,27H11V28H10zM12,27H13V28H12zM14,27H15V28H14zM17,27H18V28H17zM18,27H19V28H18zM19,27H20V28H19zM20,27H21V28H20zM22,27H23V28H22zM27,27H28V28H27zM0,28H1V29H0zM1,28H2V29H1zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM8,28H9V29H8zM10,28H11V29H10zM16,28H17V29H16zM17,28H18V29H17zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM25,28H26V29H25zM27,28H28V29H27z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></a>
+  <a class="p" href="https://drive.google.com/file/d/1Jhib4va2379k6vG6FJQO36rd6pV_x0z2/view?usp=sharing" style="--x:1110;--y:262;--w:480;--h:480;background:#fff;border-radius:32px;display:block"><svg viewBox="-4 -4 45 45" width="100%" height="100%" shape-rendering="crispEdges" role="img" aria-label="QR-код: showreel"><path d="M0,0H1V1H0zM1,0H2V1H1zM2,0H3V1H2zM3,0H4V1H3zM4,0H5V1H4zM5,0H6V1H5zM6,0H7V1H6zM9,0H10V1H9zM12,0H13V1H12zM14,0H15V1H14zM17,0H18V1H17zM18,0H19V1H18zM19,0H20V1H19zM20,0H21V1H20zM23,0H24V1H23zM25,0H26V1H25zM26,0H27V1H26zM28,0H29V1H28zM30,0H31V1H30zM31,0H32V1H31zM32,0H33V1H32zM33,0H34V1H33zM34,0H35V1H34zM35,0H36V1H35zM36,0H37V1H36zM0,1H1V2H0zM6,1H7V2H6zM12,1H13V2H12zM13,1H14V2H13zM15,1H16V2H15zM16,1H17V2H16zM17,1H18V2H17zM18,1H19V2H18zM20,1H21V2H20zM22,1H23V2H22zM24,1H25V2H24zM25,1H26V2H25zM26,1H27V2H26zM27,1H28V2H27zM30,1H31V2H30zM36,1H37V2H36zM0,2H1V3H0zM2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM6,2H7V3H6zM8,2H9V3H8zM9,2H10V3H9zM13,2H14V3H13zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM19,2H20V3H19zM21,2H22V3H21zM22,2H23V3H22zM23,2H24V3H23zM26,2H27V3H26zM28,2H29V3H28zM30,2H31V3H30zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM36,2H37V3H36zM0,3H1V4H0zM2,3H3V4H2zM3,3H4V4H3zM4,3H5V4H4zM6,3H7V4H6zM8,3H9V4H8zM9,3H10V4H9zM13,3H14V4H13zM14,3H15V4H14zM17,3H18V4H17zM22,3H23V4H22zM24,3H25V4H24zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM30,3H31V4H30zM32,3H33V4H32zM33,3H34V4H33zM34,3H35V4H34zM36,3H37V4H36zM0,4H1V5H0zM2,4H3V5H2zM3,4H4V5H3zM4,4H5V5H4zM6,4H7V5H6zM8,4H9V5H8zM11,4H12V5H11zM13,4H14V5H13zM16,4H17V5H16zM17,4H18V5H17zM18,4H19V5H18zM20,4H21V5H20zM23,4H24V5H23zM24,4H25V5H24zM28,4H29V5H28zM30,4H31V5H30zM32,4H33V5H32zM33,4H34V5H33zM34,4H35V5H34zM36,4H37V5H36zM0,5H1V6H0zM6,5H7V6H6zM8,5H9V6H8zM9,5H10V6H9zM11,5H12V6H11zM12,5H13V6H12zM15,5H16V6H15zM16,5H17V6H16zM18,5H19V6H18zM20,5H21V6H20zM21,5H22V6H21zM27,5H28V6H27zM28,5H29V6H28zM30,5H31V6H30zM36,5H37V6H36zM0,6H1V7H0zM1,6H2V7H1zM2,6H3V7H2zM3,6H4V7H3zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM20,6H21V7H20zM22,6H23V7H22zM24,6H25V7H24zM26,6H27V7H26zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM33,6H34V7H33zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM8,7H9V8H8zM9,7H10V8H9zM11,7H12V8H11zM12,7H13V8H12zM15,7H16V8H15zM18,7H19V8H18zM21,7H22V8H21zM22,7H23V8H22zM28,7H29V8H28zM0,8H1V9H0zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM10,8H11V9H10zM12,8H13V9H12zM13,8H14V9H13zM15,8H16V9H15zM16,8H17V9H16zM17,8H18V9H17zM20,8H21V9H20zM22,8H23V9H22zM23,8H24V9H23zM26,8H27V9H26zM27,8H28V9H27zM28,8H29V9H28zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM0,9H1V10H0zM1,9H2V10H1zM2,9H3V10H2zM3,9H4V10H3zM4,9H5V10H4zM5,9H6V10H5zM9,9H10V10H9zM10,9H11V10H10zM12,9H13V10H12zM13,9H14V10H13zM14,9H15V10H14zM15,9H16V10H15zM17,9H18V10H17zM18,9H19V10H18zM19,9H20V10H19zM20,9H21V10H20zM21,9H22V10H21zM23,9H24V10H23zM25,9H26V10H25zM26,9H27V10H26zM29,9H30V10H29zM30,9H31V10H30zM31,9H32V10H31zM33,9H34V10H33zM34,9H35V10H34zM35,9H36V10H35zM1,10H2V11H1zM3,10H4V11H3zM4,10H5V11H4zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM9,10H10V11H9zM10,10H11V11H10zM11,10H12V11H11zM12,10H13V11H12zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM18,10H19V11H18zM20,10H21V11H20zM22,10H23V11H22zM25,10H26V11H25zM26,10H27V11H26zM27,10H28V11H27zM29,10H30V11H29zM30,10H31V11H30zM32,10H33V11H32zM34,10H35V11H34zM35,10H36V11H35zM36,10H37V11H36zM0,11H1V12H0zM2,11H3V12H2zM3,11H4V12H3zM5,11H6V12H5zM7,11H8V12H7zM9,11H10V12H9zM11,11H12V12H11zM14,11H15V12H14zM15,11H16V12H15zM18,11H19V12H18zM20,11H21V12H20zM21,11H22V12H21zM23,11H24V12H23zM26,11H27V12H26zM27,11H28V12H27zM28,11H29V12H28zM30,11H31V12H30zM32,11H33V12H32zM33,11H34V12H33zM36,11H37V12H36zM4,12H5V13H4zM5,12H6V13H5zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM9,12H10V13H9zM12,12H13V13H12zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM19,12H20V13H19zM20,12H21V13H20zM22,12H23V13H22zM23,12H24V13H23zM24,12H25V13H24zM25,12H26V13H25zM26,12H27V13H26zM27,12H28V13H27zM29,12H30V13H29zM30,12H31V13H30zM32,12H33V13H32zM34,12H35V13H34zM35,12H36V13H35zM36,12H37V13H36zM0,13H1V14H0zM1,13H2V14H1zM3,13H4V14H3zM4,13H5V14H4zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM14,13H15V14H14zM18,13H19V14H18zM19,13H20V14H19zM21,13H22V14H21zM23,13H24V14H23zM28,13H29V14H28zM29,13H30V14H29zM31,13H32V14H31zM1,14H2V15H1zM2,14H3V15H2zM3,14H4V15H3zM4,14H5V15H4zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM15,14H16V15H15zM18,14H19V15H18zM20,14H21V15H20zM21,14H22V15H21zM22,14H23V15H22zM25,14H26V15H25zM26,14H27V15H26zM27,14H28V15H27zM30,14H31V15H30zM31,14H32V15H31zM32,14H33V15H32zM33,14H34V15H33zM35,14H36V15H35zM36,14H37V15H36zM0,15H1V16H0zM3,15H4V16H3zM4,15H5V16H4zM8,15H9V16H8zM9,15H10V16H9zM10,15H11V16H10zM14,15H15V16H14zM19,15H20V16H19zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM28,15H29V16H28zM29,15H30V16H29zM30,15H31V16H30zM31,15H32V16H31zM32,15H33V16H32zM35,15H36V16H35zM36,15H37V16H36zM2,16H3V17H2zM4,16H5V17H4zM6,16H7V17H6zM10,16H11V17H10zM11,16H12V17H11zM13,16H14V17H13zM15,16H16V17H15zM17,16H18V17H17zM19,16H20V17H19zM20,16H21V17H20zM22,16H23V17H22zM23,16H24V17H23zM24,16H25V17H24zM26,16H27V17H26zM29,16H30V17H29zM30,16H31V17H30zM34,16H35V17H34zM0,17H1V18H0zM1,17H2V18H1zM4,17H5V18H4zM7,17H8V18H7zM8,17H9V18H8zM9,17H10V18H9zM11,17H12V18H11zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM17,17H18V18H17zM19,17H20V18H19zM22,17H23V18H22zM23,17H24V18H23zM24,17H25V18H24zM26,17H27V18H26zM28,17H29V18H28zM30,17H31V18H30zM31,17H32V18H31zM35,17H36V18H35zM0,18H1V19H0zM2,18H3V19H2zM3,18H4V19H3zM5,18H6V19H5zM6,18H7V19H6zM7,18H8V19H7zM8,18H9V19H8zM11,18H12V19H11zM14,18H15V19H14zM18,18H19V19H18zM21,18H22V19H21zM24,18H25V19H24zM25,18H26V19H25zM26,18H27V19H26zM27,18H28V19H27zM30,18H31V19H30zM32,18H33V19H32zM33,18H34V19H33zM34,18H35V19H34zM35,18H36V19H35zM36,18H37V19H36zM0,19H1V20H0zM2,19H3V20H2zM4,19H5V20H4zM7,19H8V20H7zM8,19H9V20H8zM10,19H11V20H10zM14,19H15V20H14zM16,19H17V20H16zM21,19H22V20H21zM22,19H23V20H22zM23,19H24V20H23zM24,19H25V20H24zM26,19H27V20H26zM31,19H32V20H31zM36,19H37V20H36zM1,20H2V21H1zM4,20H5V21H4zM5,20H6V21H5zM6,20H7V21H6zM8,20H9V21H8zM9,20H10V21H9zM10,20H11V21H10zM11,20H12V21H11zM14,20H15V21H14zM16,20H17V21H16zM17,20H18V21H17zM22,20H23V21H22zM24,20H25V21H24zM25,20H26V21H25zM26,20H27V21H26zM27,20H28V21H27zM29,20H30V21H29zM30,20H31V21H30zM32,20H33V21H32zM34,20H35V21H34zM0,21H1V22H0zM1,21H2V22H1zM2,21H3V22H2zM3,21H4V22H3zM5,21H6V22H5zM9,21H10V22H9zM11,21H12V22H11zM14,21H15V22H14zM18,21H19V22H18zM19,21H20V22H19zM21,21H22V22H21zM23,21H24V22H23zM25,21H26V22H25zM33,21H34V22H33zM35,21H36V22H35zM1,22H2V23H1zM3,22H4V23H3zM4,22H5V23H4zM6,22H7V23H6zM7,22H8V23H7zM8,22H9V23H8zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM14,22H15V23H14zM15,22H16V23H15zM16,22H17V23H16zM17,22H18V23H17zM18,22H19V23H18zM22,22H23V23H22zM25,22H26V23H25zM26,22H27V23H26zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM31,22H32V23H31zM32,22H33V23H32zM33,22H34V23H33zM36,22H37V23H36zM1,23H2V24H1zM2,23H3V24H2zM7,23H8V24H7zM10,23H11V24H10zM13,23H14V24H13zM14,23H15V24H14zM15,23H16V24H15zM18,23H19V24H18zM20,23H21V24H20zM21,23H22V24H21zM22,23H23V24H22zM23,23H24V24H23zM24,23H25V24H24zM26,23H27V24H26zM27,23H28V24H27zM28,23H29V24H28zM29,23H30V24H29zM31,23H32V24H31zM32,23H33V24H32zM35,23H36V24H35zM0,24H1V25H0zM5,24H6V25H5zM6,24H7V25H6zM8,24H9V25H8zM9,24H10V25H9zM11,24H12V25H11zM15,24H16V25H15zM17,24H18V25H17zM20,24H21V25H20zM25,24H26V25H25zM26,24H27V25H26zM27,24H28V25H27zM28,24H29V25H28zM30,24H31V25H30zM34,24H35V25H34zM35,24H36V25H35zM36,24H37V25H36zM0,25H1V26H0zM1,25H2V26H1zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM9,25H10V26H9zM11,25H12V26H11zM13,25H14V26H13zM14,25H15V26H14zM15,25H16V26H15zM18,25H19V26H18zM19,25H20V26H19zM20,25H21V26H20zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM26,25H27V26H26zM28,25H29V26H28zM29,25H30V26H29zM31,25H32V26H31zM0,26H1V27H0zM3,26H4V27H3zM5,26H6V27H5zM6,26H7V27H6zM8,26H9V27H8zM9,26H10V27H9zM14,26H15V27H14zM15,26H16V27H15zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM20,26H21V27H20zM21,26H22V27H21zM22,26H23V27H22zM24,26H25V27H24zM26,26H27V27H26zM27,26H28V27H27zM32,26H33V27H32zM33,26H34V27H33zM34,26H35V27H34zM35,26H36V27H35zM36,26H37V27H36zM0,27H1V28H0zM3,27H4V28H3zM10,27H11V28H10zM12,27H13V28H12zM13,27H14V28H13zM16,27H17V28H16zM18,27H19V28H18zM19,27H20V28H19zM21,27H22V28H21zM23,27H24V28H23zM24,27H25V28H24zM28,27H29V28H28zM29,27H30V28H29zM30,27H31V28H30zM31,27H32V28H31zM0,28H1V29H0zM2,28H3V29H2zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM9,28H10V29H9zM10,28H11V29H10zM11,28H12V29H11zM12,28H13V29H12zM13,28H14V29H13zM14,28H15V29H14zM15,28H16V29H15zM17,28H18V29H17zM18,28H19V29H18zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM25,28H26V29H25zM26,28H27V29H26zM27,28H28V29H27zM28,28H29V29H28zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM33,28H34V29H33zM36,28H37V29H36zM8,29H9V30H8zM9,29H10V30H9zM14,29H15V30H14zM16,29H17V30H16zM17,29H18V30H17zM19,29H20V30H19zM20,29H21V30H20zM23,29H24V30H23zM25,29H26V30H25zM27,29H28V30H27zM28,29H29V30H28zM32,29H33V30H32zM33,29H34V30H33zM35,29H36V30H35zM0,30H1V31H0zM1,30H2V31H1zM2,30H3V31H2zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM10,30H11V31H10zM15,30H16V31H15zM18,30H19V31H18zM20,30H21V31H20zM22,30H23V31H22zM24,30H25V31H24zM28,30H29V31H28zM30,30H31V31H30zM32,30H33V31H32zM34,30H35V31H34zM36,30H37V31H36zM0,31H1V32H0zM6,31H7V32H6zM8,31H9V32H8zM11,31H12V32H11zM13,31H14V32H13zM16,31H17V32H16zM19,31H20V32H19zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM28,31H29V32H28zM32,31H33V32H32zM33,31H34V32H33zM35,31H36V32H35zM0,32H1V33H0zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM6,32H7V33H6zM8,32H9V33H8zM10,32H11V33H10zM12,32H13V33H12zM13,32H14V33H13zM14,32H15V33H14zM15,32H16V33H15zM17,32H18V33H17zM19,32H20V33H19zM20,32H21V33H20zM22,32H23V33H22zM23,32H24V33H23zM25,32H26V33H25zM27,32H28V33H27zM28,32H29V33H28zM29,32H30V33H29zM30,32H31V33H30zM31,32H32V33H31zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM0,33H1V34H0zM2,33H3V34H2zM3,33H4V34H3zM4,33H5V34H4zM6,33H7V34H6zM8,33H9V34H8zM9,33H10V34H9zM10,33H11V34H10zM11,33H12V34H11zM14,33H15V34H14zM16,33H17V34H16zM18,33H19V34H18zM19,33H20V34H19zM20,33H21V34H20zM21,33H22V34H21zM22,33H23V34H22zM23,33H24V34H23zM26,33H27V34H26zM27,33H28V34H27zM28,33H29V34H28zM29,33H30V34H29zM30,33H31V34H30zM32,33H33V34H32zM35,33H36V34H35zM36,33H37V34H36zM0,34H1V35H0zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM6,34H7V35H6zM8,34H9V35H8zM14,34H15V35H14zM15,34H16V35H15zM20,34H21V35H20zM21,34H22V35H21zM22,34H23V35H22zM24,34H25V35H24zM26,34H27V35H26zM29,34H30V35H29zM34,34H35V35H34zM35,34H36V35H35zM36,34H37V35H36zM0,35H1V36H0zM6,35H7V36H6zM9,35H10V36H9zM12,35H13V36H12zM16,35H17V36H16zM18,35H19V36H18zM20,35H21V36H20zM21,35H22V36H21zM22,35H23V36H22zM24,35H25V36H24zM26,35H27V36H26zM28,35H29V36H28zM30,35H31V36H30zM32,35H33V36H32zM33,35H34V36H33zM36,35H37V36H36zM0,36H1V37H0zM1,36H2V37H1zM2,36H3V37H2zM3,36H4V37H3zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM9,36H10V37H9zM12,36H13V37H12zM13,36H14V37H13zM14,36H15V37H14zM16,36H17V37H16zM17,36H18V37H17zM24,36H25V37H24zM25,36H26V37H25zM27,36H28V37H27zM29,36H30V37H29zM32,36H33V37H32zM34,36H35V37H34zM35,36H36V37H35zM36,36H37V37H36z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></a>
+
+  <div class="p" style="--x:220;--y:776;--w:700;text-align:center">
+    <div style="font:500 44px/1.15 var(--head);letter-spacing:-.03em;color:#fff">Демо-стенд</div>
+    <div style="font:600 26px/1.3 var(--body);color:var(--red);margin-top:12px">energytool.armacode.org</div>
+    <div class="t" style="margin-top:8px;font-size:20px">Открыт без входа: чат, демо-сайт, кабинет</div>
+  </div>
+  <div class="p" style="--x:1000;--y:776;--w:700;text-align:center">
+    <div style="font:500 44px/1.15 var(--head);letter-spacing:-.03em;color:#fff">Шоурил</div>
+    <div style="font:600 26px/1.3 var(--body);color:var(--red);margin-top:12px">drive.google.com</div>
+    <div class="t" style="margin-top:8px;font-size:20px">Видео, 1 минута</div>
+  </div>
+</section>
+
+</body>
+</html>

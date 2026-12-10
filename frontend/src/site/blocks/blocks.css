@@ -1,0 +1,544 @@
+/*
+  Блоки консультанта в окне ассистента: компактные в мини-чате, просторные в полноэкранном режиме.
+  Цвета и тема берутся из tokens.css.
+*/
+
+.site {
+  main:focus {
+    outline: none;
+  }
+
+  /* Блоки под текстом ответа: на всю ширину ленты, а не в узком пузыре */
+  .pbs {
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* ---------- Рамка блока ---------- */
+  .pb {
+    position: relative;
+    min-width: 0;
+    padding: 0.9rem 1rem 1rem;
+    --pb-bg: var(--c-paper);
+    background: var(--pb-bg);
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+    /* Появление: блок и его карточки по очереди, только прозрачность и сдвиг */
+    animation: st-pb-in var(--dur-ui) var(--ease-out) calc(var(--i, 0) * 70ms) both;
+  }
+  .pb-product {
+    animation: st-pb-in var(--dur-ui) var(--ease-out) calc(120ms + var(--i, 0) * 50ms) both;
+  }
+  .pb__title {
+    margin-bottom: 0.8rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .pb__note {
+    margin-top: 0.8rem;
+    color: var(--c-mute);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .pb__more {
+    margin-top: 0.4rem;
+  }
+
+  /* ---------- Диаграмма ---------- */
+  .pb-bars {
+    display: grid;
+    gap: 0.85rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .pb-bars__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.3rem 0.8rem;
+  }
+  .pb-bars__label {
+    grid-column: 1 / -1;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .pb-bars__track {
+    height: 0.8rem;
+    border-radius: 999px;
+    background: var(--c-sunk);
+    overflow: hidden;
+    i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      border-radius: 999px;
+      background: var(--c-red);
+      transform-origin: left;
+      animation: st-bar 0.7s var(--ease-out) 0.15s both;
+    }
+  }
+  .pb-bars__value {
+    min-width: 5.5ch;
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---------- Шкалы ---------- */
+  .pb-meters {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .pb-meters__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 0.8rem;
+    align-items: baseline;
+  }
+  .pb-meters__label {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+  .pb-meters__value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pb-meters__track {
+    grid-column: 1 / -1;
+    display: block;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: var(--c-sunk);
+    overflow: hidden;
+    i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      border-radius: 999px;
+      background: var(--c-red);
+      transform-origin: left;
+      animation: st-bar 0.7s var(--ease-out) 0.15s both;
+    }
+  }
+
+  /* ---------- Таблица ---------- */
+  .pb-scroll {
+    /* без внутренних отступов: липкий столбец должен начинаться ровно от края видимой области */
+    overflow-x: auto;
+    border-radius: 8px;
+    overscroll-behavior-x: contain;
+  }
+  .pb-table {
+    width: 100%;
+    min-width: max-content;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    th,
+    td {
+      padding: 0.5rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--c-line);
+      min-width: 6.5rem;
+    }
+    thead th {
+      font-weight: 700;
+      border-bottom: 2px solid var(--c-line-strong);
+    }
+    tbody th {
+      font-weight: 600;
+      color: var(--c-mute);
+      position: sticky;
+      left: -1px; /* перекрытие края: дробная позиция не оставляет щель */
+      padding-left: calc(0.7rem + 1px);
+      background: var(--pb-bg);
+      box-shadow: 1px 0 0 var(--c-line);
+    }
+    thead td {
+      position: sticky;
+      left: -1px; /* перекрытие края: дробная позиция не оставляет щель */
+      padding-left: calc(0.7rem + 1px);
+      background: var(--pb-bg);
+      border-bottom: 2px solid var(--c-line-strong);
+      min-width: 5rem;
+    }
+    tbody tr:last-child > * {
+      border-bottom: 0;
+    }
+  }
+
+  /* ---------- Шаги ---------- */
+  .pb-steps {
+    display: grid;
+    gap: 0.7rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: step;
+    li {
+      display: grid;
+      grid-template-columns: 1.9rem minmax(0, 1fr);
+      gap: 0.75rem;
+      align-items: start;
+      line-height: 1.45;
+      counter-increment: step;
+      &::before {
+        content: counter(step);
+        display: grid;
+        place-items: center;
+        width: 1.9rem;
+        height: 1.9rem;
+        border-radius: 50%;
+        background: var(--c-red);
+        color: var(--c-on-red);
+        font-size: 0.9rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      & {
+        padding-top: 0.2rem;
+      }
+    }
+  }
+
+  /* ---------- Термин ---------- */
+  .pb--term {
+    border-left: 4px solid var(--c-red);
+  }
+  .pb-term__name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    dfn {
+      font-style: normal;
+    }
+  }
+  .pb-term__text {
+    margin-top: 0.4rem;
+    line-height: 1.55;
+    max-width: 60ch;
+  }
+
+  /* ---------- Товары ---------- */
+  .pb-products {
+    display: grid;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pb-product {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.65rem;
+    background: var(--c-surface);
+    border: 1px solid transparent;
+    border-radius: var(--r-md);
+    transition: border-color 0.18s;
+    &:hover,
+    &:focus-within {
+      border-color: color-mix(in srgb, var(--accent) 65%, var(--c-line));
+    }
+  }
+  .pb-product__photo {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 8px;
+    background: var(--c-photo);
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+  .pb-product__body {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .pb-product__kind {
+    color: var(--c-mute);
+    font-size: 0.82rem;
+  }
+  .pb-product__name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    color: inherit;
+    /* вся карточка — ссылка */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    &:hover {
+      color: var(--c-red-text);
+    }
+  }
+  .pb-product__price {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  /* ---------- Плашка выбора консультанта над сеткой магазина ---------- */
+  .curated {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    margin-bottom: 1.25rem;
+    padding: 0.6rem 0.75rem 0.6rem 1rem;
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--c-line));
+    border-radius: 12px;
+    > svg {
+      flex: none;
+      color: var(--c-red-text);
+    }
+  }
+  .curated__text {
+    flex: 1 1 14rem;
+    min-width: 0;
+    line-height: 1.35;
+  }
+}
+
+@keyframes st-pb-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site .pb,
+  .site .pb-product {
+    animation: none;
+  }
+}
+
+@keyframes st-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Ссылки на страницы и места ---------- */
+.site {
+  .pb-links {
+    display: grid;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .pb-link {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.55rem 0.7rem;
+    background: var(--c-surface);
+    border: 1px solid transparent;
+    border-radius: var(--r-md);
+    color: inherit;
+    transition:
+      border-color 0.18s,
+      background-color 0.18s;
+    &:hover {
+      border-color: color-mix(in srgb, var(--accent) 65%, var(--c-line));
+      background: color-mix(in srgb, var(--accent-soft) 55%, var(--c-surface));
+    }
+  }
+  .pb-link__icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--c-red-text);
+    svg {
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+  }
+  .pb-link__body {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+  .pb-link__title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .pb-link__place {
+    color: var(--c-mute);
+    font-size: 0.85rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pb-link__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--c-link);
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      transition: transform 0.18s var(--ease-out);
+    }
+  }
+  .pb-link:hover .pb-link__go svg {
+    transform: translateX(3px);
+  }
+  /* в мини-чате подпись «Показать» не нужна: стрелка читается сама */
+  .asst__panel:not(.asst__panel--full) .pb-link__go-text {
+    display: none;
+  }
+
+  /* Раздел, к которому привёл консультант: спокойный акцент, гаснет за ~900 мс */
+  .place-flash {
+    border-radius: var(--r-xs);
+    background: var(--c-mark);
+    box-shadow: 0 0 0 0.35rem var(--c-mark);
+    animation: st-place-flash 2.4s var(--ease-out) both;
+  }
+  #main h2,
+  #main h3 {
+    scroll-margin-top: calc(var(--header-h) + 1.25rem);
+  }
+}
+@keyframes st-place-flash {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0.35rem transparent;
+  }
+}
+
+/* ---------- Полноэкранное окно: блоки крупнее ---------- */
+@media (min-width: 640px) {
+  .site .asst__panel--full {
+    .pbs {
+      gap: 0.9rem;
+    }
+    .pb {
+      padding: 1.35rem 1.5rem 1.5rem;
+      border-radius: 14px;
+    }
+    .pb__title {
+      margin-bottom: 1.1rem;
+      font-size: 1.25rem;
+    }
+    .pb__note {
+      font-size: 0.97rem;
+    }
+    .pb-bars {
+      gap: 1.15rem;
+    }
+    .pb-bars__row {
+      grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr) auto;
+      gap: 0.8rem 1rem;
+    }
+    .pb-bars__label {
+      grid-column: auto;
+      font-size: 1rem;
+    }
+    .pb-bars__track {
+      height: 1.05rem;
+    }
+    .pb-bars__value {
+      min-width: 7ch;
+      font-size: 1.02rem;
+    }
+    .pb-meters {
+      gap: 1.3rem;
+    }
+    .pb-meters__track {
+      height: 0.9rem;
+    }
+    .pb-table {
+      font-size: 1rem;
+      th,
+      td {
+        padding: 0.7rem 1rem;
+        min-width: 9rem;
+      }
+    }
+    .pb-steps li {
+      font-size: 1.02rem;
+    }
+    .pb-term__name {
+      font-size: 1.6rem;
+    }
+    .pb-term__text {
+      font-size: 1.05rem;
+      max-width: 62ch;
+    }
+    .pb-products {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+      gap: 0.9rem;
+    }
+    .pb-product {
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      padding: 0.8rem;
+    }
+    .pb-product__photo {
+      width: 5.5rem;
+      height: 5.5rem;
+    }
+    .pb-product__name {
+      font-size: 1rem;
+    }
+    .pb-links {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+      gap: 0.75rem;
+    }
+    .pb-link {
+      padding: 0.8rem 1rem;
+    }
+    .pb-link__title {
+      font-size: 1rem;
+    }
+    .pb-link__place {
+      font-size: 0.92rem;
+    }
+  }
+}

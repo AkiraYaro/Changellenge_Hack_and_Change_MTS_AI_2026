@@ -1,0 +1,39 @@
+# Данные кейса: публиковать нельзя
+data/
+case-materials/
+*.pdf
+# Своя презентация — в репозитории
+!presentation/Energytool-MTS-AI-consultant.pdf
+data-summary.md
+
+# Секреты и окружение
+.env
+.env.*
+!.env.example
+.venv/
+.venv-embed/
+__pycache__/
+*.pyc
+
+# Результаты сборки и прогонов
+dist/
+runs/
+submission.csv
+
+# Сервис диалога: база сессий и заявки
+storage/
+frontend/node_modules/
+frontend/dist/
+
+# Служебное
+.playwright-mcp/
+*.mp4
+presentation/showreel/sound.wav
+*.transcript.txt
+
+# Данные демо-сайта: публичное содержимое, нужны для сборки
+!frontend/src/site/data/
+
+# Ролик
+presentation/showreel/node_modules/
+presentation/showreel/stills/

@@ -1,0 +1,801 @@
+/*
+  Ролик: сцена 1920x1080. Классы витрины (.asst__panel, .pb, .ask, .tour, ...) берутся из её таблиц стилей,
+  здесь только раскладка кадра и отмена самопроизвольных переходов: движение задаёт время, а не CSS.
+*/
+
+html,
+body {
+  margin: 0;
+  background: #1d2023;
+  overflow: hidden;
+}
+
+#root {
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+}
+
+.reel.site {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  min-height: 0;
+  overflow: hidden;
+  background: #1d2023;
+  font-size: 16px;
+}
+
+.reel *,
+.reel *::before,
+.reel *::after {
+  animation: none !important;
+  transition: none !important;
+  caret-color: transparent;
+}
+
+.reel .site {
+  min-height: 0;
+}
+
+.reel {
+  font-kerning: normal;
+}
+
+.reel-layer {
+  position: absolute;
+  inset: 0;
+}
+.reel-red {
+  background: var(--c-red);
+}
+.reel-abs {
+  position: absolute;
+}
+
+/* ---------- Светлая сцена ---------- */
+.reel-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+.reel-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-style: preserve-3d;
+}
+.reel-plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+}
+.reel-bokeh {
+  position: absolute;
+  border-radius: 50%;
+}
+.reel-defs {
+  position: absolute;
+  pointer-events: none;
+}
+.reel-rail {
+  position: absolute;
+  left: 90px;
+  top: -1500px;
+  width: 6px;
+  height: 4080px;
+  background: var(--c-red);
+  transform-origin: 0 1500px;
+}
+.reel-flip {
+  position: absolute;
+  width: 0;
+  height: 0;
+  perspective: 1800px;
+}
+.reel-flip__card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.reel-flip__face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.reel-flip__back {
+  position: absolute;
+  transform: rotateY(180deg);
+}
+.reel-shell {
+  position: absolute;
+  overflow: hidden;
+  transform-origin: center;
+}
+.reel-shell__in {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.reel-caption {
+  position: absolute;
+  width: max-content;
+  max-width: 900px;
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: 0.005em;
+  /* чёрные чернила без контура и подложки: читаемость даёт вес, кегль и место над спокойным участком размытой витрины */
+  color: var(--c-ink, #1d2023);
+}
+.reel-caption__line {
+  overflow: hidden;
+  padding-inline: 0.1em;
+  margin-inline: -0.1em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.reel-caption__line > span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Окно консультанта в кадре: не прижато к краю экрана и не двигается само */
+.reel .asst__panel.reel-panel {
+  position: relative;
+  inset: auto;
+  right: auto;
+  bottom: auto;
+  max-width: none;
+  box-shadow: none;
+}
+.reel .asst__feed {
+  overflow: hidden;
+}
+.reel-feed {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.reel-field {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--c-line-strong);
+  border-radius: var(--r-sm);
+  background: var(--c-paper);
+  color: var(--c-mute);
+  font-size: var(--fs-sm);
+}
+.reel .asst__chips li {
+  list-style: none;
+}
+.reel .pb-bars__track i {
+  width: calc(var(--w) * var(--k, 1));
+  transform: none;
+}
+.reel .pb-link {
+  min-height: 3.5rem;
+}
+.reel .pb-link__place {
+  display: block;
+}
+
+/* Заявка менеджеру */
+.reel-lead__rows {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+}
+.reel-lead__row {
+  display: grid;
+  grid-template-columns: 6.2rem minmax(0, 1fr);
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  min-height: 1.25rem;
+}
+.reel-lead__row dt {
+  color: var(--c-mute);
+}
+.reel-lead__row dd {
+  margin: 0;
+  font-weight: 600;
+}
+.reel-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--c-red);
+}
+.reel-lead__state {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.9rem 0 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--c-ok-accent) calc(var(--k, 0) * 16%), var(--c-sunk));
+  color: var(--c-mute);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.reel-lead__state[data-done='1'] {
+  color: var(--c-ok);
+}
+.reel-lead__check {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c-ok-accent) calc(var(--k, 0) * 100%), var(--c-line-strong));
+  color: #fff;
+  transform: scale(calc(0.7 + var(--k, 0) * 0.3));
+}
+
+/* Страница сайта слева */
+.reel-page-wrap {
+  position: relative;
+  width: 700px;
+  height: 750px;
+}
+.reel-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 600px;
+  transform: scale(1.25);
+  transform-origin: 0 0;
+  overflow: hidden;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 18px;
+  background: var(--c-paper);
+  box-shadow: var(--c-shadow-lift);
+}
+.reel-page__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--c-line);
+}
+.reel-page__nav {
+  display: flex;
+  gap: 10px;
+}
+.reel-page__nav i {
+  width: 54px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--c-sunk);
+}
+.reel-page__body {
+  padding: 24px 28px;
+}
+.reel-page__meta {
+  margin: 0 0 8px;
+  color: var(--c-mute);
+  font-size: 13px;
+}
+.reel-page__title {
+  margin: 0 0 20px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+.reel-page__lead {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.reel-page__list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.reel-page__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.reel-page__list svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--c-red);
+}
+.reel-mark {
+  background: linear-gradient(var(--c-mark), var(--c-mark)) no-repeat left center;
+  background-size: 0 100%;
+  box-decoration-break: clone;
+  padding: 0 4px;
+  margin: 0 -4px;
+}
+.reel-page__h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.reel-page__skel {
+  display: grid;
+  gap: 9px;
+}
+.reel-page__skel i {
+  height: 9px;
+  border-radius: 5px;
+  background: var(--c-sunk);
+}
+.reel .tour {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.reel .tour__card {
+  width: 352px;
+}
+.reel .spot__ring {
+  z-index: 2;
+}
+
+/* Голос */
+.reel-voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 34px 18px 18px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 999px;
+  background: var(--c-float);
+  box-shadow: var(--c-shadow-lift);
+}
+.reel-voice__mic {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--c-red);
+  color: #fff;
+}
+.reel-voice__mic svg {
+  width: 36px;
+  height: 36px;
+}
+.reel-voice .level {
+  height: 56px;
+  gap: 5px;
+}
+.reel-voice .level i {
+  width: 7px;
+}
+.reel-voice__text {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Кабинет менеджера */
+.reel-cab__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--c-line);
+}
+.reel-cab__head h3 {
+  flex: 1;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.reel-cab__head .chip {
+  min-height: 2rem;
+  padding: 0.1rem 0.7rem;
+  font-size: 13px;
+}
+.reel-cab__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 14px;
+  list-style: none;
+}
+.reel-cab__row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  background: var(--c-surface);
+  font-size: 14px;
+}
+.reel-cab__who {
+  font-weight: 700;
+  font-size: 16px;
+}
+.reel-cab__what {
+  color: var(--c-mute);
+  align-self: center;
+}
+.reel-cab__meta {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--c-faint);
+  font-size: 12.5px;
+}
+.reel-cab__meta b {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--c-sunk);
+  color: var(--c-ink);
+  font-size: 12.5px;
+}
+.reel-cab__meta b[data-hot='1'] {
+  background: var(--c-red);
+  color: #fff;
+}
+
+/* ---------- Финал ---------- */
+.reel-finale {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1d2023;
+  color: #fff;
+}
+.reel-finale__team {
+  position: absolute;
+  left: 1140px;
+  top: 430px;
+  display: flex;
+  gap: 36px;
+}
+.reel-finale__team-rule {
+  flex: none;
+  width: 8px;
+  background: var(--c-red);
+  transform-origin: top;
+}
+.reel-finale__team-list {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 56px;
+  white-space: nowrap;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.reel-finale__brand {
+  position: absolute;
+  left: 160px;
+  top: 150px;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+.reel-finale__mark {
+  display: grid;
+  place-items: center;
+  width: 170px;
+  height: 170px;
+  border-radius: 26%;
+  background: var(--c-red);
+}
+.reel-finale__mark svg {
+  width: 100px;
+  height: 100px;
+}
+.reel-finale__word {
+  font-size: 200px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.reel-finale__slogan {
+  position: absolute;
+  left: 160px;
+  top: 440px;
+  margin: 0;
+  font-size: 104px;
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.reel-finale__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.reel-finale__line > span {
+  display: block;
+}
+.reel-finale__foot {
+  position: absolute;
+  left: 160px;
+  top: 880px;
+  margin: 0;
+  font-size: 40px;
+  font-weight: 500;
+  color: #c9ced4;
+}
+.reel-finale__line-red {
+  position: absolute;
+  left: 160px;
+  top: 990px;
+  width: 1060px;
+  height: 8px;
+  background: var(--c-red);
+  transform-origin: left;
+}
+
+/* ---------- Полоса перемотки (не в кадре, скрыта при ?render=1) ---------- */
+.reel-ui {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding: 0 20px;
+  background: #101213;
+  color: #fff;
+  font: 500 14px/1 'Golos Text', system-ui, sans-serif;
+}
+.reel-ui button {
+  min-width: 80px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.reel-ui input {
+  flex: 1;
+  accent-color: #ff0032;
+}
+.reel-ui output {
+  min-width: 56px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+html.is-render .reel-ui {
+  display: none;
+}
+
+.reel-ask {
+  transform-origin: 0 0;
+}
+
+/* ---------- Главная вокруг поля вопроса ---------- */
+.reel-home {
+  position: absolute;
+  inset: 0;
+}
+.reel-home__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 150px 0 150px;
+  border-bottom: 1px solid var(--c-line);
+  font-size: 28px;
+}
+.reel-home__bar .brand {
+  font-size: 34px;
+  gap: 14px;
+}
+.reel-home__bar .brand__mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+}
+.reel-home__bar .brand__mark svg {
+  width: 30px;
+  height: 30px;
+}
+.reel-home__nav {
+  display: flex;
+  gap: 44px;
+  color: var(--c-mute);
+  font-weight: 500;
+}
+.reel .reel-home__title {
+  position: absolute;
+  left: 384px;
+  top: 110px;
+  max-width: none;
+  margin: 0;
+  font-size: 88px;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.reel-home__mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  white-space: nowrap;
+}
+.reel-home__mask > span {
+  display: block;
+}
+.reel .reel-home__lead {
+  position: absolute;
+  left: 384px;
+  top: 312px;
+  margin: 0;
+  max-width: none;
+  font-size: 30px;
+}
+.reel .reel-home__starters {
+  position: absolute;
+  left: 384px;
+  top: 786px;
+  width: 768px;
+  transform-origin: 0 0;
+  transform: scale(1.5);
+}
+
+/* Поле и окно делят одну поверхность: границу и фон рисует оболочка, у внутренних слоёв своих нет */
+.reel .reel-shell {
+  box-sizing: border-box;
+  background: var(--c-surface);
+  border: 2px solid var(--c-line-strong);
+}
+.reel .reel-shell .ask {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+/* Красная линия поля: рамка 3 px поверх серой рамки оболочки, идёт по дуге углов и гаснет на боках (у оболочки overflow, поэтому линия отдельным слоем) */
+.reel .reel-shell .ask::before {
+  display: none;
+}
+.reel-shell__line {
+  position: absolute;
+  box-sizing: border-box;
+  transform-origin: center;
+  border: 3px solid var(--c-red);
+  border-bottom: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 47px, transparent 65px);
+  mask-image: linear-gradient(to bottom, #000 47px, transparent 65px);
+}
+.reel .reel-shell .asst__panel.reel-panel {
+  border: 0;
+  border-radius: 0;
+  background: var(--c-float);
+}
+
+/* ---------- Витрина как размытый фон ---------- */
+.reel-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+.reel-bg__page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 2700px;
+}
+.reel-bg__ask {
+  position: absolute;
+  left: 384px;
+  top: 390px;
+  width: 640px;
+  transform-origin: 0 0;
+  transform: scale(1.8);
+}
+.reel-bg__field {
+  min-height: 74px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 14px;
+  color: var(--c-mute);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.reel-bg__shop {
+  position: absolute;
+  left: 150px;
+  right: 150px;
+  top: 1300px;
+}
+.reel-bg__shop h2 {
+  margin: 0 0 36px;
+  font-size: 64px;
+  letter-spacing: -0.04em;
+  /* заголовок проходит под подписью «Доводит до заявки»: в фоне он светлый, тёмной полосы за буквами нет */
+  color: color-mix(in srgb, var(--c-ink) 14%, var(--c-paper));
+}
+.reel-bg__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reel-bg__card {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid var(--c-line);
+  border-radius: 24px;
+  background: var(--c-surface);
+  font-size: 26px;
+}
+.reel-bg__card b {
+  font-size: 28px;
+  line-height: 1.2;
+}
+.reel-bg__card > span:last-child {
+  font-size: 32px;
+  font-weight: 700;
+}
+.reel-bg__photo {
+  display: grid;
+  place-items: center;
+  height: 200px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--c-red-soft), var(--c-line));
+  color: var(--c-mute);
+  font-size: 24px;
+}
+
+/* Фон в плоскости на глубине: шире кадра, чтобы наклоны и сдвиги камеры не открывали края */
+.reel-bg--wide {
+  inset: auto;
+  left: -700px;
+  top: -500px;
+  width: 3320px;
+  height: 2080px;
+}
+.reel-bg--wide .reel-bg__page {
+  left: 700px;
+  top: 500px;
+}

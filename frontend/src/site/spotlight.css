@@ -1,0 +1,106 @@
+/*
+  Подсветка элемента консультантом. Не модальная: без затемнения, страница остаётся рабочей.
+  Рамка в цвете гида, но тонкая и без «окна»; подпись тёмная, как плашка возврата,
+  чтобы не путаться с карточкой гида и выделением источника.
+  Слой ниже виджета (60) и строки ввода (58), выше шапки (50) и содержимого, ниже гида (120).
+*/
+.site {
+  .spot {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    pointer-events: none;
+    --focus: var(--c-focus-dark);
+  }
+
+  .spot__ring {
+    position: absolute;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--c-red) 7%, transparent);
+    box-shadow:
+      0 0 0 2px var(--c-red),
+      0 0 0 6px color-mix(in srgb, var(--c-red) 18%, transparent);
+    animation: st-spot-in var(--dur-mark) var(--ease-out) both;
+  }
+
+  .spot__tag {
+    position: fixed;
+    display: grid;
+    gap: 0.3rem;
+    width: min(22rem, calc(100vw - 1.5rem));
+    padding: 0.7rem 0.9rem 0.85rem 1rem;
+    border: 1px solid var(--c-slab-line);
+    border-radius: 14px;
+    background: var(--c-slab);
+    color: var(--c-slab-ink);
+    box-shadow: var(--c-shadow);
+    pointer-events: auto;
+    animation: st-act-in 0.25s var(--ease-out);
+  }
+  .spot__tag--wait {
+    top: 0;
+    left: 0;
+    opacity: 0;
+    animation: none;
+  }
+
+  .spot__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .spot__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--c-slab-mute);
+    font-size: 0.85rem;
+    font-weight: 600;
+    i {
+      flex: none;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--c-red);
+      box-shadow: 0 0 0 2px var(--c-ring-dark);
+    }
+  }
+  .spot__x {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -0.5rem -0.55rem -0.5rem 0;
+    color: inherit;
+    &:hover {
+      background: var(--c-wash-dark);
+    }
+  }
+  .spot__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .spot__text {
+    color: var(--c-slab-ink);
+    font-size: 0.95rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+}
+
+@keyframes st-spot-in {
+  from {
+    opacity: 0;
+    box-shadow:
+      0 0 0 2px var(--c-red),
+      0 0 0 18px color-mix(in srgb, var(--c-red) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site .spot__ring,
+  .site .spot__tag {
+    animation: none;
+  }
+}

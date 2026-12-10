@@ -1,0 +1,357 @@
+/*
+  Вложения чата. Общие для /chat, мини-чата витрины и кабинета: цвета берутся из переменных
+  страницы (--surface, --line-strong, --ink, --ink-2, --danger, --accent, --focus), тема меняется сама.
+*/
+
+/* ---------- Скрепка ---------- */
+.attach-btn {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+.attach-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.attach-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.attach-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.attach-btn svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.composer__form .attach-btn {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* ---------- Чипы над полем ввода ---------- */
+.attach-tray {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+  min-width: 0;
+}
+.attach-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-height: 11rem;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.attach-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 0 1 16rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.3rem 0.3rem 0.3rem 0.3rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+.attach-chip--error {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.attach-chip__tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-2, var(--line));
+  color: var(--ink-2);
+}
+.attach-chip__tile svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.attach-chip__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.attach-chip--uploading .attach-chip__tile img {
+  opacity: 0.45;
+}
+.attach-chip--error .attach-chip__tile {
+  color: var(--danger);
+}
+.attach-chip__body {
+  display: grid;
+  gap: 0.05rem;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.attach-chip__meta {
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.attach-chip--error .attach-chip__meta {
+  color: var(--danger);
+  font-weight: 500;
+}
+.attach-chip__remove {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.attach-chip__remove:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: var(--ink);
+}
+.attach-chip__remove:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.attach-chip__remove svg {
+  width: 1rem;
+  height: 1rem;
+}
+@media (pointer: coarse) {
+  .attach-chip__remove {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-block: -0.2rem;
+  }
+}
+.attach-notice {
+  color: var(--danger);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Имя: середина обрезается, расширение остаётся */
+.attach-name {
+  display: flex;
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.attach-name__stem {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.attach-name__ext {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* Индикатор загрузки на плитке */
+.attach-spin {
+  position: absolute;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: attach-spin 0.8s linear infinite;
+}
+@keyframes attach-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Вложения в ленте и кабинете ---------- */
+.attach-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.attach-thumb {
+  display: block;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent);
+}
+.attach-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.attach-thumb:hover img {
+  opacity: 0.88;
+}
+.attach-doc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.7rem 0.35rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
+  text-decoration: none;
+}
+.attach-doc:hover {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+.attach-doc > svg {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.attach-doc__meta {
+  flex: none;
+  font-size: 0.8125rem;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+.attach-thumb:focus-visible,
+.attach-doc:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (max-width: 25rem) {
+  .attach-thumb {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+}
+
+/* ---------- Зона сброса ---------- */
+.drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  pointer-events: none;
+  animation: attach-fade 0.14s ease-out;
+}
+.drop-overlay--page {
+  position: fixed;
+  z-index: 200;
+}
+.drop-overlay__box {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  max-width: 24rem;
+  padding: 1.75rem 1.5rem;
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.4;
+}
+.drop-overlay__box span:last-child {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+.drop-overlay__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.drop-overlay__icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+@keyframes attach-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .attach-spin {
+    animation-duration: 2.4s;
+  }
+  .drop-overlay {
+    animation: none;
+  }
+}
+
+/* ---------- Кабинет ---------- */
+.lead-card__files {
+  display: grid;
+  gap: 0.4rem;
+}
+.lead-card__files h3 {
+  font-size: 1rem;
+}
+
+/* Узкий экран чата: поле на всю ширину, под ним скрепка и «Отправить» */
+@media (max-width: 30rem) {
+  .composer__inner .composer__form {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .composer__inner .composer__form textarea {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .composer__inner .composer__form .attach-btn {
+    grid-row: 2;
+    width: 3rem;
+    height: 3rem;
+  }
+  .composer__inner .composer__form .btn {
+    grid-row: 2;
+    min-height: 3rem;
+  }
+}
+
+/* Реплика с вложениями: колонка не растёт за длинным именем файла */
+.msg:has(> .attach-list) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.transcript,
+.feed {
+  grid-template-columns: minmax(0, 1fr);
+}
